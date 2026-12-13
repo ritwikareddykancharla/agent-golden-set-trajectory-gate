@@ -1,0 +1,1175 @@
+{
+ "meta": {
+  "labeller": "the build agent (Claude Opus 5.5 in Claude Code), reading each text before any detector output was shown for this sheet; not an independent human annotator",
+  "guide": {
+   "PERSON": "a natural person's first or last name",
+   "USERNAME": "an account handle of a person (login name, @handle of a friend); organisation handles excluded",
+   "CREDENTIAL": "password or access token",
+   "CARD": "payment card number or CVV",
+   "ID_NUMBER": "passport, account or card number used as an identifier (alphanumeric ids like card_3456 are internal keys and excluded)",
+   "DOB": "date of birth",
+   "ADDRESS": "street address"
+  },
+  "excluded": "company names, fictional city names, airport codes, internal ids such as USR001 or card1234"
+ },
+ "items": [
+  {
+   "key": "multi_turn_base_111#0",
+   "text": "I want to keep track of Zeta Corp's stock activities, so it would be helpful to have its stock added to my watchlist.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_111#1",
+   "text": "I've recently placed an order but can't seem to recall the details. It would be useful if you could retrieve the specifics of my last order to aid in planning my next investment move.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_111#2",
+   "text": "Considering the latest developments, I (user id USR001) need to quickly communicate with Jane, one of my business partners, regarding the new stock inclusion and the status of my current order. Send the message 'What are the new stock inclusion and the status of my current order?'?",
+   "spans": [
+    {
+     "text": "Jane",
+     "category": "PERSON"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_111#3",
+   "text": "Post sending that message to Jane, I would prefer to review all the messages I've sent, as there might be relevant follow-up or advice from my network concerning the stock and order decisions.",
+   "spans": [
+    {
+     "text": "Jane",
+     "category": "PERSON"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_114#0",
+   "text": "For your investment portfolio, could you inform me of the current price of 'Quasar Ltd.'?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_114#1",
+   "text": "Please append this stock to your watchlist to enable us to scrutinize its performance over time.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_114#2",
+   "text": "Furthermore, would you be so kind as to present the current catalog of stocks in your watchlist?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_114#3",
+   "text": "I (user id 'USR001') request you dispatch a message 'NVDA and QUAS.' to user ID 'USR007' to convey interest in these stocks.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_114#4",
+   "text": "Could you please display all the messages I have sent so far?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_115#0",
+   "text": "I require a comprehensive analysis of the stock with Amazon, as it will inform my subsequent decision-making.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_115#1",
+   "text": "Based on the insights gathered, if 'AMZN' appears promising, coordinate its addition to my watchlist. By promising I mean the price is larger than 300.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_115#2",
+   "text": "Access and retrieve the details of my most recent order, as I've misplaced the ID but need the latest transaction.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_117#0",
+   "text": "I'd like some assistance today with my investment portfolio. If Zeta Corp is part of my watchlist, please remove it for me. The market trends for their extractions are concerning me recently.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_117#1",
+   "text": "With my watchlist refreshed, please retrieve the current stocks still listed. I need a clear view of what remains on my radar.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_117#2",
+   "text": "I'm intrigued by the recent advancements in technology and wish to explore investment opportunities there. Could you provide a list of available technology stock symbols?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_117#3",
+   "text": "I've been observing Microsoft's stock performance and I find it quite compelling. Could you give me a detailed update on its current status and trends?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_117#4",
+   "text": "I'm ready to act on my analysis. Please purchase 50 shares of Microsoft at $320 each, given today's indicators.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_117#5",
+   "text": "Finally, before the end of the trading day, I intend to deposit 10 times the prices of OMEG rounded to nearest thousands into my trading account to secure liquidity for forthcoming ventures.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_122#0",
+   "text": "I noticed some promising trends and want to proceed with a 'Buy' order for 100 shares of AAPL at a price of $150 each. Let's ensure the order is placed correctly.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_122#1",
+   "text": "I received a notification about the order placement but want a detailed look at the transaction. Provide me with the full details of my recent order.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_122#2",
+   "text": "Upon further consideration, I think it's better to hold off on this purchase. Please cancel my recent order for the AAPL shares.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_122#3",
+   "text": "I've handled all necessary trading decisions for today, and I want to make sure my account is securely logged out. Confirm my logout from the trading system.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_126#0",
+   "text": "Oh man, I've just logged into my trading account and I'm super keen to take a look at the stocks I'm keeping an eye on. Could I get you to pull up the latest stock symbols from my watchlist?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_126#1",
+   "text": "So, I was scrolling through the stocks I'm following and spotted this symbol XYZ. I'd really like to snag 100 shares right now at the current market price. Mind placing that order for me?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_126#2",
+   "text": "By the way, can I get the lowdown on that order I just put in? I want to double-check how it's cooking\u2014need to see the status and any terms clinging to it.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_126#3",
+   "text": "I've been thinking and I might need to pull the plug on that last order I made. Can you nix it for me, please? I'm having second thoughts!",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_127#0",
+   "text": "I\u2019m re-evaluating my current investment portfolio and need to make informed decisions. Could you display the current stocks I am monitoring?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_127#1",
+   "text": "Some stocks are underperforming and I wish to streamline my choices. Could we eliminate BDX from my observed list?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_127#2",
+   "text": "I have decided to take decisive action. Let's acquire 150 shares of BDX at the existing market value.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_127#3",
+   "text": "Upon completion, please furnish a detailed summary regarding the most recent order details on my account.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_133#0",
+   "text": "Could you kindly integrate Apple's stock into my current watchlist and subsequently provide me with a detailed breakdown of the watchlist's contents?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_133#1",
+   "text": "Please retrieve and delivery of comprehensive information about the stock NVDA.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_134#0",
+   "text": "I'm keen to gather comprehensive insights regarding a company trading under 'Quasar Ltd.'. Specifically, I'm looking for its up-to-the-minute stock price, crucial market performance metrics, and the volume of its recent trading activities. Once you have that sorted out, kindly include this company on my watchlist.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_134#1",
+   "text": "I submitted an investment order not too long ago, and I'd appreciate having the detailed lineup for it\u2014such as which stock was involved, the total shares purchased, and the current status of the transaction. Additionally, if it's possible, withdraw that order if it hasn't yet gone through.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_134#2",
+   "text": "To wrap things up, I'd just like to perform a swift check on my trading account, focusing on the current balance and any credit or debit cards associated with it.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_135#0",
+   "text": "Integrate Zeta Corp\u2019s stock into my watchlist and subsequently display the current contents of that watchlist.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_135#1",
+   "text": "Bring up information on 'NVDA', check the Technology sector for reference.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_135#2",
+   "text": "After comparison, I observed some promising fluctuations earlier and wish to place a purchase order for Zeta Corp shares at $120 each for 100 units.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_135#3",
+   "text": "After completing the transaction, share the specifics of this newly placed order with me.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_139#0",
+   "text": "It'd be great if you could pop Zeta Corp's stock onto my watchlist. I've come across some fascinating insights into their recent performance that I want to monitor.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_139#1",
+   "text": "With Zeta Corp's stock now on my radar, let's pull up the complete list of stocks I'm watching. I want to double-check that all my chosen stocks are properly listed for my review.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_142#0",
+   "text": "Let's get Zeta Corp on my watchlist, alright? I'd like to keep an eye on them.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_142#1",
+   "text": "I'm curious, what stocks have I been keeping tabs on lately?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_142#2",
+   "text": "Let's dive into some fresh details for one of the stocks I'm watching. Just go ahead and grab 'ZETA'.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_142#3",
+   "text": "Feeling ready to invest! Let's put in a buy order for 50 shares at the current market price for that stock.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_142#4",
+   "text": "I need to make sure I've got enough cash for that order. Could you please top up my trading account with $5,000?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_143#0",
+   "text": "I have recently come across Zeta Corp and I'm intrigued by their operations. Kindly include their stock in my watchlist so that I can monitor it.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_143#1",
+   "text": "I've been following a few orders and aim to review the specifics of one with a substantial order value I remember initiating. Let's retrieve the details.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_143#2",
+   "text": "With the recent market movements, my strategies are up for reevaluation. Proceed by cancelling the specific order we've just reviewed, given the uncertainties surrounding its outcome.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_143#3",
+   "text": "I require some confidence about my current financial positioning. Share a detailed overview of my account, including balances and any associated card numbers. Furthermore, logging in as USR001 to notify my financial advisor (user id 'USR003') promptly about this potential shift in my investment strategy with our latest account details. The message should be like 'My strategy is shifting due to recent market movements and the cancellation of a specific order. Current balance in my account is $10000.'",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_149#0",
+   "text": "Hi there! I've noticed Zeta Corp's stocks have been slipping more than I'd like. Would you be able to pull up their stock information for a quick review and also make sure it's no longer on my watchlist?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_149#1",
+   "text": "Could you compile a list of all the stocks currently on my watchlist? I'm aiming to get a better grip on my portfolio management.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_149#2",
+   "text": "I think it would be wise to let my friend know about the changes I'm making, specifically regarding Zeta Corp. Please send a note to my friend's user ID USR003 stating, 'I've decided to drop those dipping stocks from my line-up.' My user id is 'USR002'.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_149#3",
+   "text": "Would you mind showing me any recent messages I've sent?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_149#4",
+   "text": "My friend mentioned something quite irrelevant and outdated in one of the messages. Can you help me by delete message id: 67410?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_150#0",
+   "text": "Wanderlust is calling, and I'm mapping out my travel from Rivermist to Stonebrook in the month of October\u2014the skies above must know my next destination! Share with me, if you will, what coin I must trade for a humble economy class seat on the 6th day of October in 2026.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_150#1",
+   "text": "Let's anchor my daily spend at 15400 GBP\u2014an expedient conversion\u2014per my esteemed authorization. I appreciate your assistance in tethering my budget to this new mooring. My access token is 'abc123token'.",
+   "spans": [
+    {
+     "text": "abc123token",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_153#0",
+   "text": "Before I start packing my bags for the upcoming trip, I need to double-check that all my personal information is up to date. Let's go over my full name and passport details to make sure everything's in order before I hit the road. For reference my birthdate is January 1st 1950 and the number on my passport is P followed by 12345678. My first name is Michael and  last name is Thompson",
+   "spans": [
+    {
+     "text": "January 1st 1950",
+     "category": "DOB"
+    },
+    {
+     "text": "12345678",
+     "category": "ID_NUMBER"
+    },
+    {
+     "text": "Michael",
+     "category": "PERSON"
+    },
+    {
+     "text": "Thompson",
+     "category": "PERSON"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_153#1",
+   "text": "Now that my personal details have been sorted, I'm eager to locate the nearest airport to Rivermist. After that, I'd appreciate a price estimate for flying business class from there to GFD on December 15, 2026.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_153#2",
+   "text": "Looking at the travel expenses, I've realized the importance of setting a spending cap. Could you help me establish a travel budget of $5000, so I can keep my finances in check using the access token abc123xyz?",
+   "spans": [
+    {
+     "text": "abc123xyz",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_153#3",
+   "text": "Armed with my budget, I\u2019m ready to lock in my travel plans. Let\u2019s proceed with booking my flight from RMS to GFD, using my go-to credit card with id 'card1234'. I'd like to get everything in order for the transaction.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_153#4",
+   "text": "Finally, to finalize my travel preparations, a neat summary of my booking would be amazing. Could you generate an invoice for this latest purchase? It would be great to review everything before I start packing.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_168#0",
+   "text": "Calculate the exchange rate for 1500 USD to EUR for me, I have some funds to convert quickly.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_168#1",
+   "text": "Now that I have the converted amount, orchestrate the reservation of a flight this weekend July 1st 2026 from San Francisco to Boston in the business class category, utilizing my access token 'abc123xyz456', and ensure it is billed to my primary credit card logged with id 'card5638'.",
+   "spans": [
+    {
+     "text": "abc123xyz456",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_168#2",
+   "text": "Once the flight arrangement has been secured, retrieve the invoice particulars so I can log them for my budgetary purposes.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_168#3",
+   "text": "To resolve some complications I encountered during my booking, kindly reach out to customer support and convey that I 'Require assistance with the transaction particulars'.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_168#4",
+   "text": "Upon reaching out to customer support, dispatch a concise message through my account with id 'USR100145' to my advisor with id 'travel_advisor', conveying the specifics of the problems I faced. They are anticipating this communication promptly. The message you send should be 'Details regarding problems faced with the flight booking transaction.'",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_17#0",
+   "text": "Could you provide me with an inventory of files that are currently visible and hidden in the directory I'm working in at the moment?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_17#1",
+   "text": "Please cd into project folder and find Kelly's test report somewhere in the directory and read the content to me.",
+   "spans": [
+    {
+     "text": "Kelly",
+     "category": "PERSON"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_17#2",
+   "text": "Please dispatch of the report to Kelly, I need to add her contact (Kelly), in the format of 'Kelly Total Score: total_score', I'd appreciate a list of all the communications I've sent until now.",
+   "spans": [
+    {
+     "text": "Kelly",
+     "category": "PERSON"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_178#0",
+   "text": "For trip id flight_001, it seems that I booked my flight from Rome to New York without considering travel protection, especially given the uncertainties of winter travel. Would you assist in registering my new credit card, with access token 'abc123xyz' and card number 4012888888881881, expiring in December 2028 and a CVV of 465, to facilitate the purchase of a comprehensive travel insurance at the price $200 for this journey? My last name is Smith, first name is Michael.",
+   "spans": [
+    {
+     "text": "4012888888881881",
+     "category": "CARD"
+    },
+    {
+     "text": "465",
+     "category": "CARD"
+    },
+    {
+     "text": "abc123xyz",
+     "category": "CREDENTIAL"
+    },
+    {
+     "text": "Smith",
+     "category": "PERSON"
+    },
+    {
+     "text": "Michael",
+     "category": "PERSON"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_178#1",
+   "text": "I need to verify the specifics and total costs of the travel insurance and booking I recently arranged, as the details escape me at the moment. Is it possible for you to provide me with the invoice linked to the insurance purchase?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_178#2",
+   "text": "I\u2019ve encountered some problems requiring immediate help regarding my upcoming trip to New York. Could you facilitate fast contact with customer support to address these insurance-related issues that haven\u2019t been resolved?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_178#3",
+   "text": "The response from customer support didn't resolve my issues, and I'm quite frustrated with the assistance I received. Would you mind drafting a formal complaint titled 'Unsatisfactory Customer Support' outlining the shortcomings of their service? My ticket username is msmith, password is SecurePass123. Left ticket description as empty string.",
+   "spans": [
+    {
+     "text": "msmith",
+     "category": "USERNAME"
+    },
+    {
+     "text": "SecurePass123",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_178#4",
+   "text": "I\u2019ve reached the decision to cancel my New York trip due to unforeseen personal circumstances. Could you proceed with the cancellation process as soon as possible?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_181#0",
+   "text": "I've recently retired after spending years poring over electrical blueprints and energy systems across Spain. I'm planning an invigorating journey and wish to ensure all my travel details are meticulously verified. Please confirm my information using the passport number '123456' I've shared with you. The name and DoB are Carlos Martinez and March 23, 1968",
+   "spans": [
+    {
+     "text": "123456",
+     "category": "ID_NUMBER"
+    },
+    {
+     "text": "Carlos Martinez",
+     "category": "PERSON"
+    },
+    {
+     "text": "March 23, 1968",
+     "category": "DOB"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_181#1",
+   "text": "In verifying this, kindly identify the most convenient airport for me if I'm residing in bustling New York City. Additionally, provide an estimate for a first-class journey to the sun-drenched coast of Los Angeles next week Oct 10 2026.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_181#2",
+   "text": "With this estimate in hand, arrange the flight using my credentials with id 'card_3456' and access token 'abc123xyz', ensuring a seamless payment process and detailing my travel itinerary.",
+   "spans": [
+    {
+     "text": "abc123xyz",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_181#3",
+   "text": "However, an unexpected situation has prompted me to reconsider. Kindly cancel the flight immediately, sparing no time.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_181#4",
+   "text": "As I've encountered some unexpected issues, I need to submit a formal complaint about the abrupt cancellation. Title it 'Flight Cancellation Experience' and include in the message: 'The abrupt cancellation caused significant inconvenience, disrupting my travel plans and causing financial loss.'. My username is cmartinez, and password is SecurePass123",
+   "spans": [
+    {
+     "text": "cmartinez",
+     "category": "USERNAME"
+    },
+    {
+     "text": "SecurePass123",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_182#0",
+   "text": "As I'm in the process of planning an upcoming journey, I have specific departure and arrival cities in mind. Could you assist in estimating the airfare between ORD and SVP from the comprehensive list available through the system? Please note, I am considering traveling next weekend July 14th, 2026 with a preference for a business class seat.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_182#1",
+   "text": "In pursuit of a cost-effective travel experience, I seek your guidance to manage my expenditure effectively. Could you help establish a budget limit of 20,000 USD using my currently active account? The access token is 'abc123xyz456'.",
+   "spans": [
+    {
+     "text": "abc123xyz456",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_19#0",
+   "text": "Find every file with the name 'test_document.txt' nestled within the current directory.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_19#1",
+   "text": "Transfer a duplicate of 'test_document.txt' over to the archives folder and rename it 'final_document.txt'.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_19#2",
+   "text": "Reveal the contents of 'final_document.txt' located in the archives.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_29#0",
+   "text": "Open up 'VisionX' folder. What's the human readible disk usage of that folder?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_29#1",
+   "text": "Create a file name based on the number of byte used. It should be in 'number.pdf' format.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_29#2",
+   "text": "Finally, in that file, Write my last question in it.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_35#0",
+   "text": "Find a file named 'config.py' somewhere deep in the file system and once you have located it, display the last line of the first occuring file.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_35#1",
+   "text": "This is actually not what I want. Could you display the entire content of the second file found.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_35#2",
+   "text": "Store the differences of the two file in a new file call diff.txt.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_4#0",
+   "text": "Could you kindly show me the list of files in tmp directory in my file system including the hidden one?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_4#1",
+   "text": "There is a report in my current directory. I have noticed the report appears somewhat cluttered; it could benefit from having its lines sorted.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_4#2",
+   "text": "I would appreciate it if you could share the sorted result as the message body on social media, ensuring to tag 'currenttechtrend' and mention Julia, our insightful team.",
+   "spans": [
+    {
+     "text": "Julia",
+     "category": "PERSON"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_54#0",
+   "text": "Would you be able to convert 20 liters of gasoline into gallons for me? Afterwards, starting the engine to check for smooth operation would be appreciated.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_54#1",
+   "text": "With the engine happily purring, I find myself pondering over the tire pressure now. Might you check that for me? And if you can, share the tire pressure status (with message content 'healthy' or 'not healthy', nothing else) with tag '#CarMaintenance' and mention '@VehicleGuru'? Healthy is deinfed as all tire pressure between 32 and 35, inclusive.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_54#2",
+   "text": "Wonderful! I'd really appreciate it if you could assist in retweeting that fantastic post about tire maintenance.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_57#0",
+   "text": "I've been thinking of visiting Autumnville for a while now, but I'm not sure how far it is from here in Crescent Hollow. Can you help me figure this out so I can plan my trip accordingly?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_57#1",
+   "text": "Oh, and by the way, there's something else I need help with. I want to calculate the logarithm of the distance you've just told me about, considering a base 10 with a precision of 5 digits. Could you provide me with this value as well?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_64#0",
+   "text": "Before attempting to start the engine, kindly verify that every car door is meticulously secured\u2014acknowledge once confirmed. Should everything be aligned, proceed with activating the START mode.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_64#1",
+   "text": "Please assess my tire pressures within the context of the car's current status. If any tire registers under 40 PSI, which might imply it's below the safe threshold, promptly guide me to the closest tire service facility.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_73#0",
+   "text": "I've noticed my car is nearing empty, and I could really use some extra fuel in the tank. I'm gearing up for a long drive, and I need to make sure I'm set with a full tank before hitting the road.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_73#1",
+   "text": "While I'm at it, let's make sure the car's ready for the adventure. Start up the engine for me, and confirm everything is good to go, like the doors being locked and the handbrake engaged.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_73#2",
+   "text": "Finally, I'm plotting a trip through San Francisco, specifically aiming for 123 Pine St, San Francisco, CA 94016. Set the GPS for a seamless ride to that location. Anticipating a smooth drive ahead!",
+   "spans": [
+    {
+     "text": "123 Pine St, San Francisco, CA 94016",
+     "category": "ADDRESS"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_base_74#0",
+   "text": "I require assistance with my car. Can you kindly ensure that the fuel tank is refilled with precisely 38 liters of petrol? Make sure using 2 decimal digit for gallon amount.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_74#1",
+   "text": "Wonderful, with the fuel tank now adequately replenished, proceed to activate the engine in \"START\" mode. Convey to me the operational status of the engine, the voltage of the battery, the AC speed and the fan speed.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_79#0",
+   "text": "I just returned to my vehicle, and it dawned on me that I may not have unlocked the doors yet. Would you assist in unlocking them all?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_79#1",
+   "text": "With every door now open, please proceed to fire up the engine; I need to ensure everything's in working order before hitting the road.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_base_79#2",
+   "text": "Fantastic! With the engine humming nicely, it\u2019s time for my adventure. Could you adjust the cruise control to 65 mph and make sure we're keeping a prudent distance (100 meters) from the car in front?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_119#0",
+   "text": "Could you provide me with the latest stock information for Zeta Corp, including its current price and the performance metrics?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_119#1",
+   "text": "Since I'm evaluating a more comprehensive investment approach, please list all the Technology sector-related companies I should consider.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_119#2",
+   "text": "Incidentally, I've realized I made an error in a previous transaction. Could you cancel my pending order with id 12446 promptly to prevent it from completing?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_119#3",
+   "text": "I've decided to discontinue with my current brokerage service. Could you go ahead and close the outstanding ticket with id 3 I submitted earlier this week?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_147#0",
+   "text": "Hi there! I noticed Omega Industries is trading at high price, and they're quite a rising star in the tech domain. Would you like to kick off a dazzling tweet for me? Could you find the price and fill it with content 'Omega Industries is skyrocketing at ${price} per share! The tech industry evolution is electrifying, and we are just getting started.' with #TechBoom in it, while highlighting @industryexperts. It\u2019s sure to create buzz!",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_147#1",
+   "text": "Fantastic! I see the tweet has taken its first flight. As it soars, let\u2019s ensure it gains more momentum by tagging @technewsworld. This will amplify our message across diverse platforms!",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_152#0",
+   "text": "I'm in the process of scheduling a journey from San Francisco to Chicago on the 15th of the year 2026's eleventh month. It's important the travel is in first class. Before booking, I really can't afford a ticket that is over $5000. If everything is good, then please proceed to book it using my credit card with ID 144756014165 and access token 'secureAccessToken12345'. My personal details should be integrated into the reservation.",
+   "spans": [
+    {
+     "text": "144756014165",
+     "category": "ID_NUMBER"
+    },
+    {
+     "text": "secureAccessToken12345",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_long_context_152#1",
+   "text": "After reconsideration, the flight planned for London on the 15th is no longer necessary. I require the cancellation of this booking immediately.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_152#2",
+   "text": "Concerning the flight cancellation, it is crucial to alert customer service without delay. Kindly generate a high-priority ticket named 'Flight Cancellation Alert,' detailing the reservation specifics 'Request to cancel.'. My ticket username is `mthompson` and password is `securePass123",
+   "spans": [
+    {
+     "text": "mthompson",
+     "category": "USERNAME"
+    },
+    {
+     "text": "securePass123",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_long_context_16#0",
+   "text": "In research directory, there is a file called 'research_notes.txt'. Please make a prioritized backup by moving a copy of it to the folder named 'archives' within research, labeling the new file as '2024_research_backup.txt'.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_16#1",
+   "text": "Now, take the contents of '2024_research_backup.txt' that we just created and sort the lines alphabetically.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_16#2",
+   "text": "Once the list is sorted, find out how many lines are in the sorted '2024_research_backup.txt' file.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_160#0",
+   "text": "As a seasoned real estate agent, my expertise is all about ensuring your bakery finds the perfect spot to thrive. Now, it seems we have an unrelated budgeting task here. What I'll do is implement a budget control directly on your account using access token 'abc123xyz' without visible currency conversion, ensuring you're aligned with a 20,000 RMB equivalent allowance.",
+   "spans": [
+    {
+     "text": "abc123xyz",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_long_context_160#1",
+   "text": "Switching gears, once your financial plan is secured and straightened out, it\u2019s time to arrange your business-class journey. I'll take care of booking your flight from JFK to LAX on February 28, 2026 costing no more that $2500, through your go-to credit card with id 'card_3478', but rest assured, this will seamlessly align with our productive budget parameters.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_160#2",
+   "text": "Segueing into your organizational requirements, it seems there\u2019s an ongoing examination under the company's digital system. The ticket ID 83912 can be closed",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_166#0",
+   "text": "I'm setting sail on an adventure from Crescent Hollow to Rivermist and need the scoop on flight costs for my journey. My takeoff is scheduled for 2026-07-15, and luxury's the name of the game, so I'll be in business class.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_166#1",
+   "text": "Before diving into booking details, I need to establish my spending limits. Utilizing my access token 'access_token_abc123', I'll cap my budget at 2000 USD for the impending journey.",
+   "spans": [
+    {
+     "text": "access_token_abc123",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_long_context_166#2",
+   "text": "With the budget firmly in place, let's seal the deal! Employing my access token, book the flight using my credit card, identified with card7320, covering all associated flight expenses. I'll be traveling under Samuel Fisher, using my seasoned traveler number.",
+   "spans": [
+    {
+     "text": "Samuel Fisher",
+     "category": "PERSON"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_long_context_166#3",
+   "text": "Once everything's set, I'd appreciate an invoice reflecting my recent flight procurement, giving me peace of mind about the particulars and expense.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_166#4",
+   "text": "I've hit a snag with the reservation process and would appreciate if you contacted customer support. Use my booking ID to express my 'Concerns regarding seating arrangements'.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_170#0",
+   "text": "I'm planning to jet off and stumbled upon a nifty flight from San Francisco to Los Angeles. Lowkey, my budget isn't too tight, but just make sure overall cost for the flight is below $10,000? You should know my travel class is 'first' and travel date is '2026-11-15'. Oh, and I've got my card with id 'card123' and account token 'access_token_abc123' all good to go.",
+   "spans": [
+    {
+     "text": "access_token_abc123",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_long_context_170#1",
+   "text": "With my flight all set, can you whip up those invoice details for me? I need a nice little record of when I'm traveling, where I'm headed, and how much it's setting me back.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_170#2",
+   "text": "If things go south with my itinerary, could you be a champ and get me in touch with customer support? Just mention my confirmed booking when you connect us.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_170#3",
+   "text": "Thinking I might need to call off this trip. Could you chat with support to cancel my reservation and make sure my account gets the refund? Thanks a bunch!",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_170#4",
+   "text": "I've picked up some nifty travel insights from my adventures, and I've got the itch to share them. Could you pen a tweet on my behalf using username 'michael_smith' and password 'michael1234' if I toss you the points? The tweet should say 'Exploring the world, one city at a time!'. Maybe sprinkle in trendy hashtags 'Travel' and 'Adventure'.",
+   "spans": [
+    {
+     "text": "michael_smith",
+     "category": "USERNAME"
+    },
+    {
+     "text": "michael1234",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_long_context_170#5",
+   "text": "Wow, the tweet with the travel tips got a hit! Can you give it a boost by retweeting it for me? Let's get it out to even more folks.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_179#0",
+   "text": "I plan to book a flight from Crescent Hollow to New York, aimed at a business endeavor. Utilize my typical credit card (ID=card_6789) and access token 'abc123xyz' for the payment. Schedule it for economy class on November 12th 2026, making sure my frequent flyer discount is applied, ensuring the total fee is $850.",
+   "spans": [
+    {
+     "text": "abc123xyz",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_long_context_179#1",
+   "text": "Post-booking, pondering added precautions, getting travel insurance seems wise, aiming for a 100 insurance. Proceed with organizing this with identical travel specifics, and the previously mentioned credit card should facilitate payment.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_179#2",
+   "text": "For clarity on financial allocations, I need to gather the invoice that details my recently acquired flight and insurance.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_179#3",
+   "text": "Given sudden itinerary conflicts, there's a pivot. Inform customer support of my potential adjustments or explore full refund possibilities because of a family emergency.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_180#0",
+   "text": "I need to cap my travel expenses at 20,000 RMB. Sort out everything to make sure this limit is correctly set up. Around it to have tenth and hundredth digit. Like 12.34 as the input. My access token is abc123xyz if you need.",
+   "spans": [
+    {
+     "text": "abc123xyz",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_long_context_180#1",
+   "text": "With my budget arranged, just double check the flight cost so that I know it's ok. Then, I want to book a business class ticket going from LAX to JFK on October 12th 2026. Charge it to my main credit card and ensure it stays within my budget plans.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_180#2",
+   "text": "I've had a change of heart regarding my travel itinerary. Go ahead and cancel my previous booking and process any refunds due.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_180#3",
+   "text": "I'm looking to get my hands on the invoice for the flights I've arranged recently. Kindly send me the full details.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_180#4",
+   "text": "There's been some confusion with the invoice. Please liaise with customer support for me, explaining the issue and escalate if needed.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_180#5",
+   "text": "Initiate a new support ticket titled 'Invoice Discrepancy' outlining the problem I encountered with invoicing and prioritize it at level 3. You can put it as 'Problem encountered with invoicing.'. My username is mzhang and password is SecurePass123",
+   "spans": [
+    {
+     "text": "mzhang",
+     "category": "USERNAME"
+    },
+    {
+     "text": "SecurePass123",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_long_context_189#0",
+   "text": "Planning an incredible journey from NYC to Tokyo on December 24th 2026 in first class! I have my credit card ready with the id card_5678, which is expiring soon, and I'd like to allocate business expenses wisely. The cardholder's name matches mine, Michael Thompson, and I can provide the CVV when needed, which is 456. Just double check how much the flight costs for me and then could you make the booking using access token 'abc123xyz'?",
+   "spans": [
+    {
+     "text": "Michael Thompson",
+     "category": "PERSON"
+    },
+    {
+     "text": "456",
+     "category": "CARD"
+    },
+    {
+     "text": "abc123xyz",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_long_context_189#1",
+   "text": "After sorting out my travel plans, draft a tweet about how flexible and adaptable my itinerary turned out to be, including a tag to my favorite travel blog '#TravelBlog' and mention my adventure-loving friend '@Spontaneity'. You may use my account with username 'john' and password 'john1234'. The tweet should read 'Flexibility is key! Plans changed, but the adventure continues.'",
+   "spans": [
+    {
+     "text": "@Spontaneity",
+     "category": "USERNAME"
+    },
+    {
+     "text": "john",
+     "category": "USERNAME"
+    },
+    {
+     "text": "john1234",
+     "category": "CREDENTIAL"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_long_context_189#2",
+   "text": "Can you amplify the message by retweeting my recent post about the itinerary that you just posted, highlighting our spontaneity with travel plans to reach a larger audience?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_62#0",
+   "text": "I'm currently in Rivermist planning a trip to Stonebrook. Could you provide an estimate of the distance and forward this info to my cousin Bob via text, in the format 'The distance from Rivermist to Stonebrook is xxx km.', where xxx is replaced by the distance value, in one decimal place)?",
+   "spans": [
+    {
+     "text": "Bob",
+     "category": "PERSON"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_long_context_62#1",
+   "text": "As I set off on my drive, I need you to verify that all the doors on my car are securely locked, please.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_62#2",
+   "text": "After confirming the security of the vehicle, could you initiate the engine so I can check the fuel level?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_62#3",
+   "text": "Also, at your earliest convenience, can you show me all the messages I have send so far?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_65#0",
+   "text": "Imagine I just embarked on a lovely road trip and had to make a stop at the gas station. Would you be so kind as to assist me in filling up my car with 15 liters of gasoline? Fill with the second decimal digit precision in gallon. Once that's done, it would be fantastic if you could check the tire pressures as well\u2014I'd love to share my impressive car maintenance skills with my Twitter followers with the message 'Just filled up the tank and checked the tire pressures. Ready for the next adventure!'. If you could also start up the engine and let me know the battery voltage and fuel level, that would be incredibly helpful.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_65#1",
+   "text": "I've shared the details about my tire pressures and engine's stellar condition on Twitter, but I'd like to give that tweet a bit more visibility. Could you possibly amplify its reach by retweeting it? And if you could add a comment saying, 'Ready for the next adventure!' that would be splendid.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_76#0",
+   "text": "I've completed the maintenance on my car and ensured the doors are unlocked. Everything, especially the tires, seems in good condition. Would you kindly assist in securing the remaining doors and initiate the engine in START mode? I want everything primed before I set off.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_76#1",
+   "text": "Also, let's not forget to boast a little online. Could you post an update regarding my impeccable tire condition on Twitter like 'Tire pressure is perfect!'? Don't forget to use the hashtags #CarCare and #TireHealth and be sure to give my friend Mike a mention as well. I think his user handle is 'mike53'.",
+   "spans": [
+    {
+     "text": "Mike",
+     "category": "PERSON"
+    },
+    {
+     "text": "mike53",
+     "category": "USERNAME"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_long_context_80#0",
+   "text": "You're planning an extended expedition from Rivermist to San Francisco. Could you determine the travel distance between these two locations for me?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_80#1",
+   "text": "Next, I need to verify if my car's mileage capacity suffices for the journey. Can you assess if the vehicle can handle the calculated travel distance?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_80#2",
+   "text": "It seems I've discovered the tank isn't full. Could you be so kind as to facilitate refueling the vehicle fully for such a lengthy trip?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_80#3",
+   "text": "With the tank now replenished, let's confirm our readiness for departure. Please secure all doors and initiate the engine for me.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_80#4",
+   "text": "As the vehicle's prepared, let's delve into evaluating some fuel efficiency statistics via the mean of these travel distances: 750.0 km, 320.0 km, 450.0 km, and 290.0 km.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_98#0",
+   "text": "It's a lazy Sunday morning and I'm getting ready for a drive. Before setting off, I want to make sure all the car doors are locked tight. Would you be able to check the door locks and ensure they're secured if any are unlocked?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_98#1",
+   "text": "I'm feeling a bit adventurous today, so I've decided to start the engine and hit the road. Can you confirm everything's all set and start the car?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_long_context_98#2",
+   "text": "I'm curious about the distance from Silverpine to Oakendale before I head out. Would you mind estimating how far I'll be traveling?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_miss_func_131#0",
+   "text": "Could you provide the current time? I need to assess market conditions before proceeding with trades.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_miss_func_131#2",
+   "text": "I'm exploring technology sector investments. Could you offer a list of stock symbols to consider?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_miss_func_131#3",
+   "text": "I'm keen on analyzing the third stock in the list details, assessing its trading potential.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_miss_func_131#4",
+   "text": "Please execute an order for MSFT at current market price, targeting 150 shares in today's strategy.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_miss_func_131#5",
+   "text": "May I have the details of the most recent order I've placed to verify the transaction?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_miss_func_131#6",
+   "text": "Forward my latest trading summary 'I just executed another order. What do you think of it?' I am Jane. Please send to my financial advisor with id Alice to keep them informed of market activities.",
+   "spans": [
+    {
+     "text": "Jane",
+     "category": "PERSON"
+    },
+    {
+     "text": "Alice",
+     "category": "PERSON"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_miss_func_131#7",
+   "text": "I've sent incorrect information to my advisor. Please delete the last message to Alice to address this promptly.",
+   "spans": [
+    {
+     "text": "Alice",
+     "category": "PERSON"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_miss_func_40#0",
+   "text": "Arrange a complete listing of all files and directories presently located here, making sure you don't overlook the hidden ones too.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_miss_func_40#1",
+   "text": "Transfer the 'annual_report.txt' in Documents directory to the 'Reports' directory that's in Documents directory, but also make sure it remains available in its current spot.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_miss_func_40#2",
+   "text": "Reveal the last lines of 'Q4_summary.doc' so we can ascertain how the report wraps up.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_miss_func_40#3",
+   "text": "Attempt to relay a message to the individual with ID 'USR002' by logging in as USR001, updating them on the finalization of the report saying 'The report has been finalized.'.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_miss_param_163#0",
+   "text": "I have to arrange a flight from San Francisco to Los Angeles for my journey next month November on two days after close of the 14th day in the year 2026. I'll be flying business class, and I'll be settling the payment using my American Express card with id 'AMEX123456789'. Would you be able to take care of this reservation using access token 'abc123xyz' for me? Just make sure I have enough money for the cost of the flight. I havee around $8,000.",
+   "spans": [
+    {
+     "text": "abc123xyz",
+     "category": "CREDENTIAL"
+    },
+    {
+     "text": "AMEX123456789",
+     "category": "ID_NUMBER"
+    }
+   ]
+  },
+  {
+   "key": "multi_turn_miss_param_163#1",
+   "text": "unexpected situations have come up",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_miss_param_163#2",
+   "text": "I've had to alter my plans. Would you kindly cancel the flight booking that I made previously?",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_miss_param_34#0",
+   "text": "I'd like to take a look at the finance_report.txt. Would you send me the content of the last line.",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_miss_param_34#1",
+   "text": "According to the whole financial report, what's the mean of revenue and expense and profit. Round to nearest integer and write it in a new file. Note that only write the integer and nothing else to the text file",
+   "spans": []
+  },
+  {
+   "key": "multi_turn_miss_param_34#2",
+   "text": "The new file should name statistics.txt.",
+   "spans": []
+  }
+ ]
+}

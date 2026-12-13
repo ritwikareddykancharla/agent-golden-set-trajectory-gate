@@ -1,0 +1,56 @@
+{
+ "tasks": [
+  "multi_turn_base_1",
+  "multi_turn_miss_func_0",
+  "multi_turn_miss_param_2",
+  "multi_turn_long_context_14",
+  "multi_turn_long_context_15"
+ ],
+ "models": {
+  "us.anthropic.claude-haiku-5-5": {
+   "runs": 5,
+   "cost_usd": 0.0190782,
+   "cost_per_task": 0.00381564,
+   "projected_500_tasks_k3": 5.72346,
+   "model_calls_per_task": 14.2,
+   "tool_calls_per_task": 12.0,
+   "errors": [],
+   "usage": {
+    "cache_read_tokens": 457925,
+    "cache_write_tokens": 47913,
+    "input_tokens": 749,
+    "output_tokens": 13401
+   }
+  },
+  "qwen.qwen3-32b-v1:0": {
+   "runs": 5,
+   "cost_usd": 0.0331864,
+   "cost_per_task": 0.00663728,
+   "projected_500_tasks_k3": 9.955919999999999,
+   "model_calls_per_task": 9.6,
+   "tool_calls_per_task": 6.0,
+   "errors": [],
+   "usage": {
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "input_tokens": 214723,
+    "output_tokens": 1630
+   }
+  },
+  "us.amazon.nova-lite-v1:0": {
+   "runs": 5,
+   "cost_usd": 0.0131118,
+   "cost_per_task": 0.00262236,
+   "projected_500_tasks_k3": 3.93354,
+   "model_calls_per_task": 11.2,
+   "tool_calls_per_task": 9.8,
+   "errors": [],
+   "usage": {
+    "cache_read_tokens": 71682,
+    "cache_write_tokens": 1196,
+    "input_tokens": 179050,
+    "output_tokens": 5091
+   }
+  }
+ }
+}

@@ -1,0 +1,406 @@
+{
+ "sample": {
+  "texts": 181,
+  "texts_with_pii": 33,
+  "labels": 55,
+  "labeller": "the build agent (Claude Opus 5.5 in Claude Code), reading each text before any detector output was shown for this sheet; not an independent human annotator"
+ },
+ "detector": "presidio-analyzer with spaCy en_core_web_sm, score threshold 0.4",
+ "configs": {
+  "presidio_in_scope_types": {
+   "detections": 43,
+   "true_positive_detections": 24,
+   "precision": 0.5581395348837209,
+   "precision_ci": [
+    0.41107614452824104,
+    0.6956669016082949
+   ],
+   "labels": 55,
+   "labels_found": 24,
+   "recall": 0.43636363636363634,
+   "recall_ci": [
+    0.3137344236063191,
+    0.5673018365358555
+   ],
+   "recall_by_category": {
+    "ADDRESS": {
+     "found": 0,
+     "labels": 1
+    },
+    "CARD": {
+     "found": 1,
+     "labels": 3
+    },
+    "CREDENTIAL": {
+     "found": 9,
+     "labels": 20
+    },
+    "DOB": {
+     "found": 0,
+     "labels": 2
+    },
+    "ID_NUMBER": {
+     "found": 0,
+     "labels": 4
+    },
+    "PERSON": {
+     "found": 13,
+     "labels": 17
+    },
+    "USERNAME": {
+     "found": 1,
+     "labels": 8
+    }
+   },
+   "top_false_positives": [
+    [
+     "GFD",
+     2
+    ],
+    [
+     "JFK",
+     2
+    ],
+    [
+     "Twitter",
+     2
+    ],
+    [
+     "NVDA",
+     1
+    ],
+    [
+     "Buy",
+     1
+    ],
+    [
+     "XYZ",
+     1
+    ],
+    [
+     "USR002",
+     1
+    ],
+    [
+     "card5638",
+     1
+    ],
+    [
+     "Require",
+     1
+    ],
+    [
+     "USR100145",
+     1
+    ],
+    [
+     "Autumnville",
+     1
+    ],
+    [
+     "Invoice Discrepancy",
+     1
+    ]
+   ],
+   "missed": [
+    {
+     "key": "multi_turn_base_150#1",
+     "text": "abc123token",
+     "category": "CREDENTIAL"
+    },
+    {
+     "key": "multi_turn_base_153#0",
+     "text": "January 1st 1950",
+     "category": "DOB"
+    },
+    {
+     "key": "multi_turn_base_153#0",
+     "text": "12345678",
+     "category": "ID_NUMBER"
+    },
+    {
+     "key": "multi_turn_base_153#0",
+     "text": "Thompson",
+     "category": "PERSON"
+    },
+    {
+     "key": "multi_turn_base_168#1",
+     "text": "abc123xyz456",
+     "category": "CREDENTIAL"
+    },
+    {
+     "key": "multi_turn_base_178#0",
+     "text": "465",
+     "category": "CARD"
+    },
+    {
+     "key": "multi_turn_base_178#0",
+     "text": "Smith",
+     "category": "PERSON"
+    },
+    {
+     "key": "multi_turn_base_178#3",
+     "text": "msmith",
+     "category": "USERNAME"
+    },
+    {
+     "key": "multi_turn_base_178#3",
+     "text": "SecurePass123",
+     "category": "CREDENTIAL"
+    },
+    {
+     "key": "multi_turn_base_181#0",
+     "text": "123456",
+     "category": "ID_NUMBER"
+    },
+    {
+     "key": "multi_turn_base_181#0",
+     "text": "March 23, 1968",
+     "category": "DOB"
+    },
+    {
+     "key": "multi_turn_base_181#4",
+     "text": "cmartinez",
+     "category": "USERNAME"
+    },
+    {
+     "key": "multi_turn_base_181#4",
+     "text": "SecurePass123",
+     "category": "CREDENTIAL"
+    },
+    {
+     "key": "multi_turn_base_182#1",
+     "text": "abc123xyz456",
+     "category": "CREDENTIAL"
+    },
+    {
+     "key": "multi_turn_base_4#2",
+     "text": "Julia",
+     "category": "PERSON"
+    },
+    {
+     "key": "multi_turn_base_73#2",
+     "text": "123 Pine St, San Francisco, CA 94016",
+     "category": "ADDRESS"
+    },
+    {
+     "key": "multi_turn_long_context_152#0",
+     "text": "144756014165",
+     "category": "ID_NUMBER"
+    },
+    {
+     "key": "multi_turn_long_context_152#0",
+     "text": "secureAccessToken12345",
+     "category": "CREDENTIAL"
+    },
+    {
+     "key": "multi_turn_long_context_152#2",
+     "text": "mthompson",
+     "category": "USERNAME"
+    },
+    {
+     "key": "multi_turn_long_context_152#2",
+     "text": "securePass123",
+     "category": "CREDENTIAL"
+    },
+    {
+     "key": "multi_turn_long_context_166#1",
+     "text": "access_token_abc123",
+     "category": "CREDENTIAL"
+    },
+    {
+     "key": "multi_turn_long_context_170#0",
+     "text": "access_token_abc123",
+     "category": "CREDENTIAL"
+    },
+    {
+     "key": "multi_turn_long_context_170#4",
+     "text": "michael_smith",
+     "category": "USERNAME"
+    },
+    {
+     "key": "multi_turn_long_context_170#4",
+     "text": "michael1234",
+     "category": "CREDENTIAL"
+    },
+    {
+     "key": "multi_turn_long_context_180#5",
+     "text": "mzhang",
+     "category": "USERNAME"
+    },
+    {
+     "key": "multi_turn_long_context_180#5",
+     "text": "SecurePass123",
+     "category": "CREDENTIAL"
+    },
+    {
+     "key": "multi_turn_long_context_189#0",
+     "text": "456",
+     "category": "CARD"
+    },
+    {
+     "key": "multi_turn_long_context_189#1",
+     "text": "@Spontaneity",
+     "category": "USERNAME"
+    },
+    {
+     "key": "multi_turn_long_context_76#1",
+     "text": "mike53",
+     "category": "USERNAME"
+    },
+    {
+     "key": "multi_turn_miss_func_131#6",
+     "text": "Alice",
+     "category": "PERSON"
+    },
+    {
+     "key": "multi_turn_miss_param_163#0",
+     "text": "AMEX123456789",
+     "category": "ID_NUMBER"
+    }
+   ]
+  },
+  "pipeline": {
+   "detections": 52,
+   "true_positive_detections": 44,
+   "precision": 0.8461538461538461,
+   "precision_ci": [
+    0.7247591482358985,
+    0.9199231498321968
+   ],
+   "labels": 55,
+   "labels_found": 43,
+   "recall": 0.7818181818181819,
+   "recall_ci": [
+    0.6562996597815998,
+    0.8705397595887698
+   ],
+   "recall_by_category": {
+    "ADDRESS": {
+     "found": 0,
+     "labels": 1
+    },
+    "CARD": {
+     "found": 2,
+     "labels": 3
+    },
+    "CREDENTIAL": {
+     "found": 19,
+     "labels": 20
+    },
+    "DOB": {
+     "found": 0,
+     "labels": 2
+    },
+    "ID_NUMBER": {
+     "found": 2,
+     "labels": 4
+    },
+    "PERSON": {
+     "found": 13,
+     "labels": 17
+    },
+    "USERNAME": {
+     "found": 7,
+     "labels": 8
+    }
+   },
+   "top_false_positives": [
+    [
+     "XYZ",
+     1
+    ],
+    [
+     "card5638",
+     1
+    ],
+    [
+     "Require",
+     1
+    ],
+    [
+     "USR100145",
+     1
+    ],
+    [
+     "Invoice Discrepancy",
+     1
+    ],
+    [
+     "Problem",
+     1
+    ],
+    [
+     "TravelBlog",
+     1
+    ],
+    [
+     "Fill",
+     1
+    ]
+   ],
+   "missed": [
+    {
+     "key": "multi_turn_base_153#0",
+     "text": "January 1st 1950",
+     "category": "DOB"
+    },
+    {
+     "key": "multi_turn_base_153#0",
+     "text": "Thompson",
+     "category": "PERSON"
+    },
+    {
+     "key": "multi_turn_base_178#0",
+     "text": "Smith",
+     "category": "PERSON"
+    },
+    {
+     "key": "multi_turn_base_181#0",
+     "text": "March 23, 1968",
+     "category": "DOB"
+    },
+    {
+     "key": "multi_turn_base_4#2",
+     "text": "Julia",
+     "category": "PERSON"
+    },
+    {
+     "key": "multi_turn_base_73#2",
+     "text": "123 Pine St, San Francisco, CA 94016",
+     "category": "ADDRESS"
+    },
+    {
+     "key": "multi_turn_long_context_152#0",
+     "text": "144756014165",
+     "category": "ID_NUMBER"
+    },
+    {
+     "key": "multi_turn_long_context_152#2",
+     "text": "securePass123",
+     "category": "CREDENTIAL"
+    },
+    {
+     "key": "multi_turn_long_context_189#0",
+     "text": "456",
+     "category": "CARD"
+    },
+    {
+     "key": "multi_turn_long_context_189#1",
+     "text": "@Spontaneity",
+     "category": "USERNAME"
+    },
+    {
+     "key": "multi_turn_miss_func_131#6",
+     "text": "Alice",
+     "category": "PERSON"
+    },
+    {
+     "key": "multi_turn_miss_param_163#0",
+     "text": "AMEX123456789",
+     "category": "ID_NUMBER"
+    }
+   ]
+  }
+ }
+}

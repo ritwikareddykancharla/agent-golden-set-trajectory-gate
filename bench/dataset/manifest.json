@@ -1,0 +1,101 @@
+{
+ "source": "BFCL v4 multi-turn (base, miss_func, miss_param, long_context), gorilla@6ea5797",
+ "population": 800,
+ "population_strata": {
+  "variant": {
+   "base": 200,
+   "miss_func": 200,
+   "miss_param": 200,
+   "long_context": 200
+  },
+  "difficulty": {
+   "hard": 162,
+   "medium": 431,
+   "easy": 207
+  },
+  "domain": {
+   "TradingBot": 80,
+   "VehicleControlAPI": 76,
+   "TicketAPI+TravelAPI": 60,
+   "TwitterAPI+VehicleControlAPI": 56,
+   "GorillaFileSystem": 52,
+   "MessageAPI+TradingBot": 52,
+   "TravelAPI": 52,
+   "GorillaFileSystem+TwitterAPI": 48,
+   "GorillaFileSystem+MathAPI": 48,
+   "TravelAPI+TwitterAPI": 40,
+   "MessageAPI+TravelAPI": 40,
+   "MessageAPI+VehicleControlAPI": 36,
+   "TicketAPI+TradingBot": 36,
+   "GorillaFileSystem+MessageAPI": 32,
+   "MathAPI+VehicleControlAPI": 24,
+   "GorillaFileSystem+TicketAPI": 20,
+   "MathAPI+TradingBot": 20,
+   "TradingBot+TwitterAPI": 12,
+   "TicketAPI+VehicleControlAPI": 8,
+   "MathAPI+TravelAPI": 8
+  }
+ },
+ "n": 500,
+ "seed": 20261213,
+ "strata": {
+  "variant": {
+   "base": 125,
+   "miss_func": 125,
+   "miss_param": 125,
+   "long_context": 125
+  },
+  "difficulty": {
+   "medium": 264,
+   "hard": 109,
+   "easy": 127
+  },
+  "domain": {
+   "TradingBot": 52,
+   "VehicleControlAPI": 44,
+   "TwitterAPI+VehicleControlAPI": 36,
+   "TicketAPI+TravelAPI": 36,
+   "GorillaFileSystem": 32,
+   "GorillaFileSystem+MathAPI": 32,
+   "MessageAPI+TradingBot": 32,
+   "TravelAPI": 32,
+   "GorillaFileSystem+TwitterAPI": 28,
+   "MessageAPI+VehicleControlAPI": 24,
+   "TicketAPI+TradingBot": 24,
+   "TravelAPI+TwitterAPI": 24,
+   "MessageAPI+TravelAPI": 24,
+   "GorillaFileSystem+MessageAPI": 20,
+   "GorillaFileSystem+TicketAPI": 16,
+   "MathAPI+VehicleControlAPI": 16,
+   "MathAPI+TradingBot": 12,
+   "TicketAPI+VehicleControlAPI": 8,
+   "TradingBot+TwitterAPI": 4,
+   "MathAPI+TravelAPI": 4
+  }
+ },
+ "scenarios": 194,
+ "turns": 2084,
+ "ground_truth_calls": 2892,
+ "ground_truth_state_changing_calls": 1434,
+ "ground_truth_call_pairs_within_turn": 2156,
+ "ground_truth_order_dependent_pairs": 797,
+ "empty_ground_truth_turns": 258,
+ "pii": {
+  "tasks_changed": 259,
+  "detections_by_category": {
+   "PERSON": 750,
+   "USERNAME": 53,
+   "CREDENTIAL": 72,
+   "ID_NUMBER": 16,
+   "PHONE": 8,
+   "CARD": 21
+  },
+  "surrogates_rejected_by_execution_check": {
+   "output changed for get_account_info": 4,
+   "ground truth no longer executes": 2,
+   "output changed for du": 5
+  },
+  "tasks_left_unscrubbed_after_check": []
+ },
+ "sha256": "6a649d85395a92ef10390185ec9952a874e6655aeb1f1dce0449dd27bd750d5f"
+}
