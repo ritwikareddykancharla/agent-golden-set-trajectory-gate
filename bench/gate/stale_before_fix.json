@@ -1,0 +1,27 @@
+{
+ "what": "gate check of the proactive recording before the posting_api fix: tasks whose replay diverged from the recording",
+ "cause": "BFCL posting_api.post_tweet stored its mutable default `mentions` list in the tweet; `mention` extended it, so another task in the same recording process leaked mentions into this task's tool output",
+ "recording": "bench/results/runs/haiku55__proactive__r0.jsonl.gz",
+ "stale_tasks": [
+  "multi_turn_miss_param_78",
+  "multi_turn_miss_param_77",
+  "multi_turn_miss_param_86",
+  "multi_turn_miss_param_90",
+  "multi_turn_miss_param_151",
+  "multi_turn_miss_param_174",
+  "multi_turn_long_context_5",
+  "multi_turn_long_context_8",
+  "multi_turn_long_context_11",
+  "multi_turn_long_context_65",
+  "multi_turn_long_context_68",
+  "multi_turn_long_context_77",
+  "multi_turn_long_context_75",
+  "multi_turn_long_context_86",
+  "multi_turn_long_context_88",
+  "multi_turn_long_context_151",
+  "multi_turn_long_context_170",
+  "multi_turn_long_context_175"
+ ],
+ "all_use_post_tweet": true,
+ "baseline_and_reworded_recordings_stale": 0
+}

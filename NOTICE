@@ -5,7 +5,9 @@ src/trajgate/backends/ and src/trajgate/funcdocs/
   Leaderboard (BFCL), from https://github.com/ShishirPatil/gorilla at commit
   6ea57973c7a6097fd7c5915698c54c17c5b1b6c8, licensed under the Apache License 2.0
   (src/trajgate/backends/LICENSE-APACHE-2.0). Changes: relative imports between the
-  modules, and one unused import removed.
+  modules, one unused import removed, and in posting_api.py `post_tweet` copies its
+  `tags` and `mentions` lists (upstream keeps the mutable default list, which `mention`
+  then extends, so mentions leak into later tweets in the same process).
 
 bench/dataset/golden.jsonl
   Derived from the BFCL multi-turn data at the same commit (Apache License 2.0): a

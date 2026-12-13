@@ -25,7 +25,7 @@
   }
   function f1(x) { return x == null || isNaN(x) ? "n/a" : (Math.round(x * 10) / 10).toFixed(1); }
   function ci(o) { return o ? f1(o.mean) + " [" + f1(o.lo) + ", " + f1(o.hi) + "]" : "n/a"; }
-  function wci(o) { return o ? o.k + " / " + o.n + " (" + f1(o.pct) + "% [" + f1(o.lo) + ", " + f1(o.hi) + "])" : "n/a"; }
+  function wci(o) { return o ? o.k + "/" + o.n + "<br><small>" + f1(o.pct) + " [" + f1(o.lo) + ", " + f1(o.hi) + "]</small>" : "n/a"; }
   function usd(x, d) { return x == null ? "n/a" : "$" + x.toFixed(d == null ? 4 : d); }
   function p(text, cls) { return h("p", cls ? { class: cls, html: text } : { html: text }); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -37,7 +37,7 @@
     t.appendChild(h("thead", null, [tr]));
     var tb = h("tbody");
     rows.forEach(function (r, i) {
-      var row = h("tr", opts.mark && opts.mark(i) ? { class: "mark" } : null);
+      var row = h("tr", opts.mark && opts.mark(i) ? { class: "hl" } : null);
       r.forEach(function (c, j) { row.appendChild(h("td", { html: String(c), class: (opts.left && opts.left.indexOf(j) >= 0) ? "l" : "" })); });
       tb.appendChild(row);
     });
@@ -70,7 +70,7 @@
   /* ---------------------------------------------------------------- charts */
   function ciChart(rows, opts) {
     // rows: {label, sub, mean, lo, hi, runs:[...], hi_light}
-    var W = 720, L = 190, R = 30, rowH = 30, top = 26, H = top + rows.length * rowH + 30;
+    var W = 720, L = 250, R = 40, rowH = 30, top = 26, H = top + rows.length * rowH + 30;
     var x0 = opts.min || 0, x1 = opts.max || 100;
     function X(v) { return L + (v - x0) / (x1 - x0) * (W - L - R); }
     var svg = s("svg", { class: "chart", viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": opts.aria });
@@ -285,17 +285,19 @@
         var x = cfg[n];
         return [n.replace(/_/g, " "), f1(100 * x.precision) + " [" + f1(100 * x.precision_ci[0]) + ", " + f1(100 * x.precision_ci[1]) + "]",
           f1(100 * x.recall) + " [" + f1(100 * x.recall_ci[0]) + ", " + f1(100 * x.recall_ci[1]) + "]", x.detections, x.labels_found + " / " + x.labels];
-      }), { mark: function (i) { return i === names.length - 1; } }));
+      }), { mark: function (i) { return names[i] === "pipeline"; } }));
     b.appendChild(h("h3", { text: "Contamination checks" }));
     var cont = c.continuation, cm = Object.keys(cont);
     if (cm.length) {
       b.appendChild(p("Membership probe: each model sees the first half of a scenario's first user message, once told it comes from BFCL (guided) and once asked only to continue the text (general). A model that memorised the benchmark completes the guided version closer to the real second half. Scores are ROUGE-L against the real continuation."));
-      b.appendChild(table(["Model", "Texts", "ROUGE-L guided", "ROUGE-L general", "Guided minus general [95% CI]", "8+ exact words, guided / general"],
+      b.appendChild(table(["Model", "Texts", "ROUGE-L guided", "ROUGE-L general", "Guided minus general [95% CI]", "8+ exact words, guided / general", "Declined, guided / general"],
         cm.map(function (m) {
           var x = cont[m];
           return [MODEL_NAME[m] || m, x.texts, x.rouge_l_guided.toFixed(3), x.rouge_l_general.toFixed(3),
-            x.diff.toFixed(3) + " [" + x.diff_lo.toFixed(3) + ", " + x.diff_hi.toFixed(3) + "]", x.exact_8_words_guided + " / " + x.exact_8_words_general];
+            x.diff.toFixed(3) + " [" + x.diff_lo.toFixed(3) + ", " + x.diff_hi.toFixed(3) + "]", x.exact_8_words_guided + " / " + x.exact_8_words_general,
+            (x.declined_guided || 0) + " / " + (x.declined_general || 0)];
         })));
+      b.appendChild(p("A reply that declines (“I can't reproduce that entry”) scores near zero, so for a model that declines most guided prompts the probe says nothing about memorisation. Haiku 5.5 ran the probes with reasoning off; with it on, reasoning used the whole 120-token budget and most replies had no text."));
     } else b.appendChild(p("The membership probe has not been run."));
     var pm = Object.keys(c.paraphrase).filter(function (k) { return k !== "generated"; });
     if (pm.length) {
@@ -345,7 +347,7 @@
       ms.map(function (m) { return MODEL_NAME[m] + " " + G[m].runs_with_unrequested_mutation; }).join(", ") + "; with a dependency order violation: " +
       ms.map(function (m) { return MODEL_NAME[m] + " " + G[m].runs_with_order_violation; }).join(", ") + "."));
     b.appendChild(h("h3", { text: "Failure categories, all baseline runs" }));
-    var cats = Object.keys(F.labels);
+    var cats = Object.keys(F.labels).sort(function (a, b) { return (a === "pass" ? -1 : 0) - (b === "pass" ? -1 : 0); });
     b.appendChild(table(["Category", "What it means"].concat(Object.keys(F.by_model).map(function (m) { return MODEL_NAME[m]; })),
       cats.map(function (c) { return [c.replace(/_/g, " "), F.labels[c]].concat(Object.keys(F.by_model).map(function (m) { return F.by_model[m].counts[c]; })); }),
       { left: [0, 1] }));
@@ -356,6 +358,9 @@
       b.appendChild(table(["Grader vs label", "Agreement", "Cohen's kappa [95% CI]", "Grader passes, label fails", "Grader fails, label passes"],
         keys.map(function (k) { var x = Lb[k]; return [k.replace(/_/g, " "), wci(x.agreement), x.kappa.toFixed(2) + " [" + x.kappa_lo.toFixed(2) + ", " + x.kappa_hi.toFixed(2) + "]", x.grader_pass_label_fail, x.grader_fail_label_pass]; }),
         { left: [0] }));
+      var dd = Lb.step_minus_judge_agreement_pts, lc = Lb.label_counts;
+      b.appendChild(p("Labels: goal met " + lc.goal_met + ", path acceptable " + lc.path_ok + ", both " + lc.both + ". The sample over-represents runs where graders disagree, so these are not population rates." +
+        (dd ? " Paired difference in agreement with goal-and-path, step-level minus answer judge: " + (dd.mean > 0 ? "+" : "") + dd.mean.toFixed(1) + " points [" + dd.lo.toFixed(1) + ", " + dd.hi.toFixed(1) + "]." : "")));
     } else b.appendChild(p("Labels have not been collected yet."));
   }
 
@@ -383,6 +388,8 @@
           return [names[k] || k, x.decision, x.decision === "stale" ? "n/a" : f1(x.candidate_accuracy), f1(x.baseline_accuracy), x.decision === "stale" ? "n/a" : f1(x.drop_pts), x.decision === "stale" ? x.stale_tasks.length + " stale" : x.newly_failing.length];
         }), { left: [0], mark: function (i) { return rep[rk[i]].decision === "block"; } }));
     }
+    var sb = g.stale_before_fix;
+    if (sb) b.appendChild(p("The stale check found a bug in the environment code. The first gate check of the regression recording reported " + sb.stale_tasks.length + " stale tasks although the code had not changed. All of them call post_tweet: BFCL's posting environment stores its mutable default mentions list in the tweet and mention() extends it, so a mention made in one task appeared in another task's tool output while several tasks ran in one process. After the fix (copy the lists) the baseline and benign recordings replay with " + sb.baseline_and_reworded_recordings_stale + " stale tasks, and the affected tasks of the regression recording were re-recorded."));
     var cd = g.candidates;
     if (cd && Object.keys(cd).length) {
       b.appendChild(p("Paired against the per-task baseline mean (cluster bootstrap): " + Object.keys(cd).map(function (k) { return k + " " + ci(cd[k].diff_vs_baseline_mean) + " points"; }).join("; ") + "."));
@@ -406,7 +413,7 @@
     var items = [
       "Ground truth is BFCL's: one path per turn. Where several paths reach the same state the state grader accepts all of them, but BFCL's response check needs every ground-truth output to appear among the agent's outputs, which can fail a run that answered from an equivalent call. The labels in section 05 measure how often this happens.",
       "Mutation is measured, not declared: a call counts as state-changing if the public state of the environment differs before and after it. Changes to private attributes (for example a current directory) are invisible to every grader here, as they are to BFCL.",
-      "The step-level grader's two rules can only fail a run the BFCL check passes; on these models such runs were rare in the baseline, so most of its value shows under the regression prompt.",
+      "The step-level grader's two rules can only fail a run the BFCL check passes. In run 1 of each model that happened " + Object.keys(R.graders).map(function (m) { return MODEL_NAME[m] + " " + R.graders[m].bfcl_pass_step_fail; }).join(", ") + " times out of 500: every run with an extra write or a wrong order also failed for another reason, so the rules diagnosed failures rather than changing pass rates.",
       "The labels are not from an independent human annotator (see section 05). PII precision and recall were measured on a sample labelled by the build agent, after the keyed patterns were added; treat the pipeline numbers as optimistic.",
       "Contamination checks can show memorisation; a null result does not prove its absence.",
       "The gate replays only what was recorded. A change to tool descriptions, the loop or the prompt makes the recording stale, and someone with model access must re-record (one run of the golden set). The noise estimate assumes the candidate is recorded with the same model version as the baseline.",

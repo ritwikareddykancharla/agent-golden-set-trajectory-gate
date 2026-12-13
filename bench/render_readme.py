@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -55,7 +56,10 @@ def headline(R: dict[str, Any]) -> str:
     if cont:
         rows.append(["1b. Did the models memorise the public tasks?",
                      "; ".join(f"{NAME.get(m, m)}: guided minus general ROUGE-L {x['diff']:.3f} [{x['diff_lo']:.3f}, {x['diff_hi']:.3f}]"
-                               for m, x in cont.items())])
+                               + (f" (declined {x['declined_guided']} of {x['texts']} guided prompts, so uninformative)"
+                                  if x.get("declined_guided", 0) > x["texts"] / 2 else "")
+                               for m, x in cont.items())
+                     + ("; no verbatim recall of 8+ words" if all(x["exact_8_words_guided"] == 0 for x in cont.values()) else "")])
     if "haiku55" in G and G["haiku55"].get("final_answer"):
         x = G["haiku55"]
         rows.append(["2. How many runs have the right answer by a wrong path?",
@@ -107,10 +111,17 @@ def contamination(R: dict[str, Any]) -> str:
     out = []
     if c["continuation"]:
         out.append(table(["Model", "Texts", "ROUGE-L guided", "ROUGE-L general", "Guided minus general [95% CI]",
-                          "Guided better / worse", ">= 8 exact words (guided / general)"],
+                          "Guided better / worse", ">= 8 exact words (guided / general)", "Replies that decline (guided / general)"],
                          [[NAME.get(m, m), x["texts"], f"{x['rouge_l_guided']:.3f}", f"{x['rouge_l_general']:.3f}",
                            f"{x['diff']:.3f} [{x['diff_lo']:.3f}, {x['diff_hi']:.3f}]", f"{x['guided_wins']} / {x['general_wins']}",
-                           f"{x['exact_8_words_guided']} / {x['exact_8_words_general']}"] for m, x in c["continuation"].items()]))
+                           f"{x['exact_8_words_guided']} / {x['exact_8_words_general']}",
+                           f"{x.get('declined_guided', 0)} / {x.get('declined_general', 0)}"] for m, x in c["continuation"].items()]))
+        out.append("A reply that declines (\"I can't reproduce that entry...\") scores near zero, so for a model that declines most "
+                   "guided prompts the probe says nothing about memorisation. No reply from either model reproduced 8 or more "
+                   "words of the hidden half verbatim." if all(x["exact_8_words_guided"] == 0 and x["exact_8_words_general"] == 0
+                                                                for x in c["continuation"].values()) else
+                   "A reply that declines scores near zero, so for a model that declines most guided prompts the probe says "
+                   "nothing about memorisation.")
     else:
         out.append("Membership probe: not run.")
     pm = [m for m in c["paraphrase"] if m != "generated"]
@@ -121,6 +132,20 @@ def contamination(R: dict[str, Any]) -> str:
                           "Public minus scrubbed (pts)"],
                          [[NAME.get(m, m), x["tasks"], ci(x["public"]), ci(x["paraphrase"]), ci(x["scrubbed_golden"]),
                            ci(x["public_minus_paraphrase"]), ci(x["public_minus_scrubbed"])] for m in pm for x in [c["paraphrase"][m]]]))
+        notes = []
+        for m in pm:
+            d = c["paraphrase"][m]["public_minus_paraphrase"]
+            if d["lo"] > 0:
+                notes.append(f"{NAME.get(m, m)} does better on the public wording than on the paraphrase ({ci(d)} points). "
+                             "That fits memorisation of the public wording, but a paraphrase can also be harder or looser "
+                             "than the original, and the membership probe shows no verbatim recall, so this is a flag, "
+                             "not a finding of contamination")
+            elif d["hi"] < 0:
+                notes.append(f"{NAME.get(m, m)} does worse on the public wording than on the paraphrase ({ci(d)} points)")
+            else:
+                notes.append(f"for {NAME.get(m, m)} the interval for public minus paraphrase includes zero ({ci(d)} points)")
+        text = "; ".join(notes) + "."
+        out.append(text[0].upper() + text[1:])
     else:
         out.append("Paraphrase gap: not run.")
     return "\n\n".join(out)
@@ -184,8 +209,16 @@ def labels(R: dict[str, Any]) -> str:
     keys = [k for k, v in L.items() if isinstance(v, dict) and "kappa" in v]
     rows = [[k.replace("_", " "), wci(L[k]["agreement"]), f"{L[k]['kappa']:.2f} [{L[k]['kappa_lo']:.2f}, {L[k]['kappa_hi']:.2f}]",
              L[k]["grader_pass_label_fail"], L[k]["grader_fail_label_pass"]] for k in keys]
-    head = f"{L['n']} runs; sample: {L['sample']}. Labeller: {L['labeller']}.\n\n"
-    return head + table(["Grader vs label", "Agreement", "Cohen's kappa [95% CI]", "Grader pass, label fail", "Grader fail, label pass"], rows)
+    c = L["label_counts"]
+    head = (f"{L['n']} runs; sample: {L['sample']}. Labeller: {L['labeller']}. Labels: goal met {c['goal_met']}, "
+            f"path acceptable {c['path_ok']}, both {c['both']}. The sample over-represents the buckets where graders "
+            "disagree, so these agreement rates are not population rates.\n\n")
+    t = table(["Grader vs label", "Agreement", "Cohen's kappa [95% CI]", "Grader pass, label fail", "Grader fail, label pass"], rows)
+    d = L.get("step_minus_judge_agreement_pts")
+    if d:
+        t += (f"\n\nPaired difference in agreement with goal-and-path, step-level minus answer judge, same 60 runs: "
+              f"{d['mean']:+.1f} pts [{d['lo']:+.1f}, {d['hi']:+.1f}] (bootstrap over runs).")
+    return head + t
 
 
 def gate_noise(R: dict[str, Any]) -> str:
@@ -199,7 +232,7 @@ def gate_noise(R: dict[str, Any]) -> str:
         ["leave-one-out: run gated against mean of the other two, blocked", f"{e['leave_one_out_blocks']} of {len(e['leave_one_out'])}"],
         ["every ordered pair of single runs, blocked", f"{e['pair_blocks']} of {e['pairs']} (largest drop {f1(e['max_pair_drop_pts'])} pts)"],
     ], "lr")
-    deltas = list(sp["power"])
+    deltas = sorted(sp["power"], key=float)
     t2 = table(["Task probabilities", "False-block rate", "SD of drop under no change (pts)", "Limit for 5% false blocks (pts)"]
                + [f"P(block), true drop {d} pts" for d in deltas],
                [["Jeffreys posterior", f"{100 * sp['false_block_rate']:.1f}%", f1(sp["null_drop_sd_pts"]), f1(g["limit_for_5pct_false_blocks_posterior"])]
@@ -226,7 +259,17 @@ def gate_demos(R: dict[str, Any]) -> str:
               "llrrrrl")
     cd = g.get("candidates", {})
     extra = "; ".join(f"{k}: {ci(v['diff_vs_baseline_mean'])}" for k, v in cd.items())
-    return t + (f"\n\nPaired difference from the per-task baseline mean (points, cluster bootstrap): {extra}." if extra else "")
+    t += f"\n\nPaired difference from the per-task baseline mean (points, cluster bootstrap): {extra}." if extra else ""
+    sb = g.get("stale_before_fix")
+    if sb:
+        t += (f"\n\nThe stale check found a bug in the environment code. The first gate check of the regression recording "
+              f"reported {len(sb['stale_tasks'])} stale tasks although the code had not changed. All of them call `post_tweet`: "
+              "BFCL's posting environment stores its mutable default `mentions` list in the tweet and `mention` extends it, so "
+              "a mention made in one task appeared in another task's tool output while the recording ran several tasks in one "
+              "process. The fix copies the lists (NOTICE, `tests/unit/test_env.py`); after it, the baseline and benign "
+              f"recordings replay with {sb['baseline_and_reworded_recordings_stale']} stale tasks, and the {len(sb['stale_tasks'])} "
+              "affected tasks of the regression recording were re-recorded.")
+    return t
 
 
 def cost(R: dict[str, Any]) -> str:
@@ -249,7 +292,51 @@ def cost(R: dict[str, Any]) -> str:
     return t + f"\n\nTotal Bedrock spend: ${s['bedrock_usd_total']:.2f} ({parts}). Hugging Face Jobs: ${s['hf_jobs_usd']:.2f}."
 
 
+def negative(R: dict[str, Any]) -> str:
+    G, L, g = R["graders"], R.get("labels"), R.get("gate")
+    out = []
+    if G:
+        bp = ", ".join(f"{NAME[m]} {G[m]['bfcl_pass_step_fail']}" for m in G)
+        mut = ", ".join(f"{NAME[m]} {G[m]['runs_with_unrequested_mutation']}" for m in G)
+        B0 = R["baseline"]
+        allr = [(m, b, st) for m in G if m in B0 for b, st in zip(B0[m]["bfcl"]["per_run"], B0[m]["step"]["per_run"], strict=True)]
+        n_all = round(sum((b - st) * 5 for _, b, st in allr))
+        out.append(f"- The two path rules almost never changed an outcome. Runs that pass BFCL's check and fail step-level: "
+                   f"{bp} of 500 in run 1, and {n_all} of {500 * len(allr)} across all {len(allr)} baseline runs. "
+                   f"In run 1, runs with an unrequested state change ({mut}) or an order violation all fail BFCL's check for another "
+                   "reason first. On these models, the path rules are a diagnostic, not a "
+                   "different pass rate; they would matter for an agent that reaches the right state with extra writes.")
+    if L and L.get("step_minus_judge_agreement_pts"):
+        d = L["step_minus_judge_agreement_pts"]
+        s = L["step_vs_goal_and_path"]
+        cats = Counter(x["failure"] for x in L["disagreements_step"] if not x["step"])
+        cs = ", ".join(f"{k} {v}" for k, v in cats.most_common())
+        out.append(f"- The step-level grader did not agree with the labels measurably better than the answer-only judge: "
+                   f"{d['mean']:+.1f} pts [{d['lo']:+.1f}, {d['hi']:+.1f}] on 60 runs. It is strict: {s['grader_fail_label_pass']} "
+                   f"of its {s['n'] - s['agree']} disagreements are runs it fails that the labeller accepted ({cs}). "
+                   "`acted_without_info` is BFCL's rule that any call in a turn whose ground truth is empty fails the run, "
+                   "including a harmless read before saying a tool is missing; `missing_result` fails a run that reached the "
+                   "same state through an equivalent call (for example `find` instead of `cd`).")
+    if g and g.get("simulated_posterior"):
+        sp = g["simulated_posterior"]
+        e = g["empirical"]
+        out.append(f"- A 2-point threshold on 500 tasks sits inside the run-to-run noise of this model. With no change at all, "
+                   f"gating one real Haiku run against the mean of the other two blocked {e['leave_one_out_blocks']} of "
+                   f"{len(e['leave_one_out'])}, and single run against single run blocked {e['pair_blocks']} of {e['pairs']}. "
+                   f"Simulated false-block rate: {f1(100 * sp['false_block_rate'])}% (Jeffreys) and "
+                   f"{f1(100 * g['simulated_plugin']['false_block_rate'])}% (plug-in); the drop blocked 80% of the time is "
+                   f"{sp['min_detectable_drop_80_pts']} pts; 5% false blocks needs a limit of "
+                   f"{f1(g['limit_for_5pct_false_blocks_posterior'])} pts (Jeffreys) or {f1(g['limit_for_5pct_false_blocks_plugin'])} pts (plug-in).")
+    B = R["baseline"]
+    if "haiku55" in B and "novalite" in B:
+        out.append(f"- Temperature 0 did not make runs repeatable. Nova Lite at temperature 0 changed step-level outcome on "
+                   f"{B['novalite']['flaky_tasks']} of 500 tasks across its three runs; Claude Haiku 5.5, where Bedrock rejects "
+                   f"any temperature setting, on {B['haiku55']['flaky_tasks']}.")
+    return "\n".join(out) or "None recorded."
+
+
 BLOCKS: dict[str, Callable[[dict[str, Any]], str]] = {
+    "negative": negative,
     "headline": headline, "dataset": dataset, "pii": pii, "contamination": contamination, "baseline": baseline,
     "graders": graders, "failures": failures, "labels": labels, "gate_noise": gate_noise, "gate_demos": gate_demos,
     "cost": cost,

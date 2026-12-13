@@ -55,3 +55,17 @@ def test_tool_schemas_are_json_schema(golden):
         schema = spec["toolSpec"]["inputSchema"]["json"]
         assert schema["type"] == "object"
         assert "dict" not in str(schema) or "'type': 'dict'" not in str(schema)
+
+
+def test_mentions_do_not_leak_between_environments():
+    # upstream BFCL stored the mutable default list in the tweet; `mention` then leaked into later tweets
+    def fresh() -> Environment:
+        e = Environment({"TwitterAPI": {"username": "u", "password": "p", "authenticated": True}}, ["TwitterAPI"])
+        return e
+
+    a = fresh()
+    first = a.execute(Call("post_tweet", {"content": "x"}))
+    assert not first.error
+    a.execute(Call("mention", {"tweet_id": 0, "mentioned_usernames": ["@leak"]}))
+    out = fresh().execute(Call("post_tweet", {"content": "y"})).output
+    assert '"mentions": []' in out

@@ -179,7 +179,9 @@ class BedrockClient(LLMClient):
         "ModelErrorException",
     }
 
-    def __init__(self, model_id: str, region_name: str | None = None, temperature: float = 0.0) -> None:
+    def __init__(
+        self, model_id: str, region_name: str | None = None, temperature: float = 0.0, thinking_off: bool = False
+    ) -> None:
         import boto3
         from botocore.config import Config
 
@@ -189,6 +191,9 @@ class BedrockClient(LLMClient):
         self.region_name = region_name or os.getenv("AWS_REGION", "us-west-2")
         self.cache_prompts = model_id.startswith(CACHING_MODELS_PREFIX)
         self.retries = 0
+        # Claude Haiku 5.5 reasons by default; for short probes the reasoning can use the whole token
+        # budget and leave no text, so probes turn it off. Agent runs keep the model default.
+        self.thinking_off = thinking_off and model_id.startswith("us.anthropic.")
         self._client = boto3.client(
             "bedrock-runtime",
             region_name=self.region_name,
@@ -211,6 +216,8 @@ class BedrockClient(LLMClient):
         }
         if self.send_temperature:
             kwargs["inferenceConfig"]["temperature"] = self.temperature
+        if self.thinking_off:
+            kwargs["additionalModelRequestFields"] = {"thinking": {"type": "disabled"}}
         if tools:
             tool_list = list(tools)
             if self.cache_prompts and self.model.startswith("us.anthropic."):

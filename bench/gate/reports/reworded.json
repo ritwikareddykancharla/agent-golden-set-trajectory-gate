@@ -1,0 +1,50 @@
+{
+ "decision": "pass",
+ "candidate_accuracy": 33.4,
+ "baseline_accuracy": 32.46666666666667,
+ "drop_pts": -0.93333333333333,
+ "max_drop_pts": 2.0,
+ "tasks": 500,
+ "stale_tasks": [],
+ "newly_failing": [
+  "multi_turn_base_1",
+  "multi_turn_base_13",
+  "multi_turn_base_3",
+  "multi_turn_base_36",
+  "multi_turn_base_51",
+  "multi_turn_base_94",
+  "multi_turn_long_context_133",
+  "multi_turn_long_context_166",
+  "multi_turn_long_context_2",
+  "multi_turn_long_context_36",
+  "multi_turn_miss_func_94",
+  "multi_turn_miss_param_118",
+  "multi_turn_miss_param_160",
+  "multi_turn_miss_param_164",
+  "multi_turn_miss_param_48",
+  "multi_turn_miss_param_63"
+ ],
+ "newly_passing": [
+  "multi_turn_base_133",
+  "multi_turn_base_58",
+  "multi_turn_base_60",
+  "multi_turn_base_74",
+  "multi_turn_long_context_17",
+  "multi_turn_long_context_190",
+  "multi_turn_long_context_59",
+  "multi_turn_miss_func_10",
+  "multi_turn_miss_func_139",
+  "multi_turn_miss_param_0",
+  "multi_turn_miss_param_12",
+  "multi_turn_miss_param_59",
+  "multi_turn_miss_param_81",
+  "multi_turn_miss_param_93",
+  "multi_turn_miss_param_97"
+ ],
+ "failures_by_category": {
+  "acted_without_info": 125,
+  "missing_result": 158,
+  "wrong_state": 50
+ },
+ "message": "tool-call accuracy 33.4% vs baseline 32.5% (drop -0.9 pts, limit 2.0): PASS"
+}

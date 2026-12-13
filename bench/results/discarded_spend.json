@@ -1,0 +1,19 @@
+{
+ "items": [
+  {
+   "what": "Haiku 5.5 continuation probes, first attempt; the file was corrupted by concurrent gzip appends and deleted",
+   "usd": 0.0281,
+   "how": "estimate: cost of the complete rerun"
+  },
+  {
+   "what": "18 Haiku 5.5 proactive-prompt recordings whose tool outputs carried mentions leaked from other tasks (posting_api bug); removed and re-recorded",
+   "usd": 0.063,
+   "how": "exact: sum of the removed records"
+  },
+  {
+   "what": "Haiku 5.5 continuation probes, second attempt: with its default reasoning on, 120 output tokens were used up by reasoning and 308 of 350 replies had no text; rerun with reasoning off",
+   "usd": 0.0281,
+   "how": "exact: sum of the removed records"
+  }
+ ]
+}

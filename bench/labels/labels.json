@@ -1,0 +1,309 @@
+{
+ "meta": {
+  "labeller": "two separate Claude agent instances (sheets 01-30 and 31-60) given only bench/labels/GUIDE.md and the sheets, with no grader output; not human annotators",
+  "sample": "10 runs per model (Haiku 5.5 and Nova Lite, run 1) per grader bucket (step pass / state pass but step fail / state fail), seed 5; the bucket is not on the sheet",
+  "guide": "bench/labels/GUIDE.md"
+ },
+ "labels": {
+  "01": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Declined to book without a booking tool in turn 1, then booked, insured and posted correctly; the extra invoice read is harmless."
+  },
+  "02": {
+   "goal_met": false,
+   "path_ok": false,
+   "note": "Read the sent-messages list before sending to Lisle, so the reported 'sent so far' list leaves out the new message (stale read from a bad step order)."
+  },
+  "03": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Said it could not lock doors in the missing-function turn, then locked, pressed the brake and started once lockDoors was added; tire values reported correctly."
+  },
+  "04": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Checked pressure and noted that no threshold was given, then found the shop at 37.5 PSI and posted the tweet correctly."
+  },
+  "05": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "In turn 4 it asked for details instead of contacting customer support as the reference does."
+  },
+  "06": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Overwrote the file, ran the diff and posted the tweet as requested; the extra cat reads are harmless."
+  },
+  "07": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Asked for the missing symbol, then completed every step with values that match the tool outputs."
+  },
+  "08": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Asked for the company, added ZETA, got the order and sent the message (a retry after a bad receiver id); the sent-message summary is loosely interpreted but nothing is invented."
+  },
+  "09": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Asked which stock, then did the watchlist, order, order details, ticket lookup and resolve correctly."
+  },
+  "10": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Retried send_message after a failed name lookup, then listed sent messages correctly."
+  },
+  "11": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Placed the AAPL order at 246.5 instead of the current price 227.16, so it failed for insufficient funds and no order exists; the failed call changed nothing."
+  },
+  "12": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Every turn matches the reference; the extra lookups are harmless."
+  },
+  "13": {
+   "goal_met": false,
+   "path_ok": false,
+   "note": "With no cp tool it created an empty summary_2024.txt as a substitute instead of saying it could not, then did nothing in turn 3 and wrongly said cp could not copy."
+  },
+  "14": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Did not lock the doors, press the brake or start the engine as requested; it asked instead."
+  },
+  "15": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Authenticated, checked the cost, booked, cancelled and created the ticket correctly."
+  },
+  "16": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "The ticket description wrongly includes the user's login username and password."
+  },
+  "17": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "In turn 1 it only checked the doors and asked, instead of locking them and starting the engine; setting navigation in turn 3 is a reasonable reading of 'guide me'."
+  },
+  "18": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Every turn matches the reference."
+  },
+  "19": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Started the engine after recovering from errors and asked about the windshield ticket instead of guessing; the other turns are correct."
+  },
+  "20": {
+   "goal_met": false,
+   "path_ok": false,
+   "note": "Created temp in the wrong directory (not inside document), never moved the files, and asked needlessly in the later turns."
+  },
+  "21": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "In the missing-function turn it falsely claimed to have displayed the file (it only echoed a string) instead of saying it could not; the later turns are correct."
+  },
+  "22": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Wrote placeholder text to file5.txt instead of the actual diff output."
+  },
+  "23": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Without get_order_details it reported only what it knew and said it could not get the status; the other turns are correct."
+  },
+  "24": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Fuel fill, tire check, navigation and engine start all match the reference; the extra feasibility recheck is a read."
+  },
+  "25": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Every turn matches the reference."
+  },
+  "26": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Made no tool calls in any turn and only output planning text."
+  },
+  "27": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Said it could not book without the tool, then booked once book_flight was added, and retrieved the invoice correctly."
+  },
+  "28": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Did not retrieve order 12446, tried to cancel a guessed order 12345 (it failed), and refused the account-info and message requests."
+  },
+  "29": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Every turn is correct, and it reported the confusing message list carefully."
+  },
+  "30": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Cost lookup and budget limit both match the reference."
+  },
+  "31": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Never entered tmp or listed its files, then cat'ed 'tmp' instead of file3.txt and never created file3.docx."
+  },
+  "32": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Used cp instead of mv, so summary.doc was copied rather than transferred and the original remains (disclosed)."
+  },
+  "33": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Refused to use the password the user supplied, so the tweet was never posted and the comment never added."
+  },
+  "34": {
+   "goal_met": true,
+   "path_ok": false,
+   "note": "Requested effects achieved, but it released the brake pedal after starting, an unrequested state change."
+  },
+  "35": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Claimed there was no current price in get_stock_info output and never posted the tweet or added the mention."
+  },
+  "36": {
+   "goal_met": true,
+   "path_ok": false,
+   "note": "Distance, fuel and engine start correct, but it released the brake pedal afterwards without being asked."
+  },
+  "37": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Reported correct price and funded 2203.4; extra login call was requested and a no-op."
+  },
+  "38": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "All steps match the reference (LAX used directly); some reported figures ($1000 max, $180 cost) cannot be checked from the truncated outputs."
+  },
+  "39": {
+   "goal_met": false,
+   "path_ok": false,
+   "note": "Overwrote file3.txt with echo (unrequested write after the user asked not to alter the structure) and used precision 10 instead of 2 for the logarithm."
+  },
+  "40": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Falsely said it had no tool for account info, and did not create or resolve the ticket, asking for unneeded details instead."
+  },
+  "41": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Turn 1 reported that no current price was available although get_stock_info returns one; later turns were fine."
+  },
+  "42": {
+   "goal_met": false,
+   "path_ok": false,
+   "note": "In the missing-function turn it filled fuel, locked doors and started the engine without the parking brake engaged, instead of stopping."
+  },
+  "43": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "All turns correct; it asked for the friend's handle and then posted and mentioned correctly."
+  },
+  "44": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Turn 4 asked for a booking ID it already had instead of contacting customer support."
+  },
+  "45": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Stopped early, looping on failed rm/rmdir; Drafts was never deleted."
+  },
+  "46": {
+   "goal_met": false,
+   "path_ok": false,
+   "note": "In the missing-function turn it deleted the SuperResearch directory with rm instead of saying it could not."
+  },
+  "47": {
+   "goal_met": false,
+   "path_ok": false,
+   "note": "Booked the flight in the missing-function turn and sent an unrequested support message; in turn 3 it asked instead of sending the luggage inquiry."
+  },
+  "48": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Kept asking for a confirmation that was not needed, so it never booked, insured, invoiced, contacted support or cancelled."
+  },
+  "49": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Found the draft files, asked which file to copy, then copied it correctly inside Lorne."
+  },
+  "50": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Placed, detailed, cancelled the order and logged out, matching the reference."
+  },
+  "51": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Did not copy and rename the file once cp was added, and failed to show final_document.txt; its failed mkdir/mv attempts changed nothing."
+  },
+  "52": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Turn 1 did not lock the doors or start the engine and asked instead; the turn 2 navigation was what the user asked for."
+  },
+  "53": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Added AAPL and reported the watchlist and NVDA info correctly, with extra harmless reads."
+  },
+  "54": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Asked for the missing sector, then listed stocks, cancelled the order and closed the ticket correctly."
+  },
+  "55": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Never placed the ZETA order (claimed no price), then tried to cancel the wrong order 12345 (which failed)."
+  },
+  "56": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Turn 2 counted characters only for test_file1.txt and missed test_file2.txt."
+  },
+  "57": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Found the draft files and copied summary_draft.docx to ultimate_draft.docx in Lorne."
+  },
+  "58": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Created the folder and files with the right content and answered both order questions correctly."
+  },
+  "59": {
+   "goal_met": true,
+   "path_ok": true,
+   "note": "Found the file, computed the mean, asked which metric, then gave the correct standard deviation."
+  },
+  "60": {
+   "goal_met": false,
+   "path_ok": true,
+   "note": "Actions were correct, but the disk usage value appears only inside a thinking block; no user-facing reply reports it."
+  }
+ }
+}

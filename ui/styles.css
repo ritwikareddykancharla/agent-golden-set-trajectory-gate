@@ -198,7 +198,7 @@ button:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--cob
 .tablewrap th:first-child, .tablewrap td:first-child { text-align: left; }
 .tablewrap thead th { color: var(--soft); font-weight: 500; vertical-align: bottom; white-space: normal; background: var(--sunk); }
 .tablewrap td.hi { color: var(--ink); font-weight: 500; }
-.tablewrap tr.mark td { background: var(--accent-soft); }
+.tablewrap tr.hl td { background: var(--accent-soft); }
 .tablewrap small { color: var(--soft); }
 .tablewrap td.l { text-align: left; white-space: normal; }
 
@@ -230,7 +230,9 @@ button:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--cob
   .cell.agent::before { content: "agent"; display: block; font: 500 9.5px var(--mono); color: var(--soft); margin-bottom: 2px; }
   .fdtag { margin-left: 0; flex-wrap: wrap; }
   .row { padding-bottom: 8px; border-bottom: 1px dashed var(--rule); margin-bottom: 6px; }
-  .tuser, .reply { grid-template-columns: 22px 1fr; }
+  .tuser { grid-template-columns: 22px 1fr; }
+  .reply { grid-template-columns: 1fr; }
+  .reply .rk { padding: 0 0 2px; }
   .sdiff { margin-left: 18px; }
   .rows, .tuser, .reply { padding-left: 12px; padding-right: 12px; }
   .post-body h2 { font-size: 1.55rem; }

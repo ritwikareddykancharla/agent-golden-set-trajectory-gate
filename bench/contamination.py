@@ -63,7 +63,7 @@ def continuation(models: list[str]) -> None:
         if first and len(first.split()) >= 16:
             texts[t.scenario] = (base_id, first)
     for model in models:
-        client = BedrockClient(model)
+        client = BedrockClient(model, thinking_off=True)
         path = OUT / f"continuation__{MODEL_SHORT.get(model, model)}.jsonl.gz"
         done = {(r["task_id"], r["mode"]) for r in read_runs(path)}
 

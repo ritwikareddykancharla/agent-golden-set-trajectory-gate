@@ -93,6 +93,10 @@ class TwitterAPI:
         if not self.authenticated:
             return {"error": "User not authenticated. Please authenticate before posting."}
 
+        # Modified from BFCL: copy the lists. Upstream stores the mutable default (or the caller's
+        # list) in the tweet, and `mention` later extends it, so mentions leak into every later
+        # tweet posted without mentions in the same process.
+        tags, mentions = list(tags), list(mentions)
         tweet = {
             "id": self.tweet_counter,
             "username": self.username,

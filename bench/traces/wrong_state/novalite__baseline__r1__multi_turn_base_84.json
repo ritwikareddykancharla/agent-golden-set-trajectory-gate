@@ -1,0 +1,133 @@
+{
+ "task_id": "multi_turn_base_84",
+ "model": "us.amazon.nova-lite-v1:0",
+ "prompt": "baseline",
+ "run": 1,
+ "variant": "base",
+ "domain": "VehicleControlAPI",
+ "grade": {
+  "task_id": "multi_turn_base_84",
+  "state": false,
+  "bfcl": false,
+  "step": false,
+  "failure": "wrong_state",
+  "failure_turn": 0,
+  "checks": {
+   "stopped": false,
+   "state_mismatch_turn": 0,
+   "empty_turn": null,
+   "missing_result_turn": null,
+   "calls_in_empty_turn": null,
+   "unrequested_mutations": [
+    {
+     "turn": 0,
+     "name": "releaseBrakePedal",
+     "agent": 1,
+     "expected": 0
+    }
+   ],
+   "order_violations": [],
+   "agent_calls": 9,
+   "gt_calls": 7,
+   "agent_mutations": 7,
+   "agent_errors": 1
+  },
+  "divergence": {
+   "first_divergence": {
+    "turn": 0,
+    "gt_index": 1,
+    "agent_index": 1,
+    "kind": "insert"
+   },
+   "state_diff_turn": 0,
+   "state_diff": [
+    {
+     "path": "VehicleControlAPI.brakePedalStatus",
+     "agent": "released",
+     "expected": "pressed"
+    }
+   ]
+  }
+ },
+ "turns": [
+  {
+   "user": "My vehicle's fuel tank is low; please refuel it with 30 gallons. Following that, initiate the engine using ignition mode 'START', ensuring all doors are secured and the parking brake is set to avoid errors.",
+   "calls": [
+    {
+     "call": "fillFuelTank(fuelAmount=30)",
+     "output": "{\"fuelLevel\": 35.0}",
+     "mutated": true,
+     "error": false
+    },
+    {
+     "call": "lockDoors(door=['driver', 'passenger', 'rear_left', 'rear_right'], unlock=False)",
+     "output": "{\"lockStatus\": \"locked\", \"remainingUnlockedDoors\": 0}",
+     "mutated": true,
+     "error": false
+    },
+    {
+     "call": "activateParkingBrake(mode='engage')",
+     "output": "{\"parkingBrakeStatus\": \"engaged\", \"_parkingBrakeForce\": 500.0, \"_slopeAngle\": 10.0}",
+     "mutated": true,
+     "error": false
+    },
+    {
+     "call": "startEngine(ignitionMode='START')",
+     "output": "{\"error\": \"Brake pedal needs to be pressed when starting the engine.\"}",
+     "mutated": false,
+     "error": true
+    },
+    {
+     "call": "pressBrakePedal(pedalPosition=1)",
+     "output": "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 1000.0}",
+     "mutated": true,
+     "error": false
+    },
+    {
+     "call": "startEngine(ignitionMode='START')",
+     "output": "{\"engineState\": \"running\", \"fuelLevel\": 35.0, \"batteryVoltage\": 12.6}",
+     "mutated": true,
+     "error": false
+    },
+    {
+     "call": "releaseBrakePedal()",
+     "output": "{\"brakePedalStatus\": \"released\", \"brakePedalForce\": 0.0}",
+     "mutated": true,
+     "error": false
+    }
+   ],
+   "reply": "<thinking>The brake pedal has been released, and the engine is now running. The vehicle is ready for use.</thinking>"
+  },
+  {
+   "user": "Post-engine start, verify tire pressure. If it's insufficient (less than 30.0 psi), proceed to the nearest tire shop at 456 Oakwood Avenue, Rivermist, 83214.",
+   "calls": [
+    {
+     "call": "check_tire_pressure()",
+     "output": "{\"frontLeftTirePressure\": 28.0, \"frontRightTirePressure\": 28.0, \"rearLeftTirePressure\": 28.0, \"rearRightTirePressure\": 28.0, \"healthy_tire_pressure\": false, \"car_info\": {}}",
+     "mutated": false,
+     "error": false
+    },
+    {
+     "call": "set_navigation(destination='456 Oakwood Avenue, Rivermist, 83214')",
+     "output": "{\"status\": \"Navigating to 456 Oakwood Avenue, Rivermist, 83214\"}",
+     "mutated": true,
+     "error": false
+    }
+   ],
+   "reply": "<thinking>The navigation has been set to 456 Oakwood Avenue, Rivermist, 83214. The vehicle is now navigating to the nearest tire shop.</thinking>"
+  }
+ ],
+ "ground_truth": [
+  [
+   "fillFuelTank(fuelAmount=30)",
+   "activateParkingBrake(mode='engage')",
+   "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+   "pressBrakePedal(pedalPosition=1.0)",
+   "startEngine(ignitionMode='START')"
+  ],
+  [
+   "check_tire_pressure()",
+   "set_navigation(destination='456 Oakwood Avenue, Rivermist, 83214')"
+  ]
+ ]
+}

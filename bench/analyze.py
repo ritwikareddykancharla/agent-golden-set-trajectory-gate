@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import shutil
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -229,6 +230,8 @@ def labels_section(graded: dict[str, Graded]) -> dict[str, Any] | None:
     if not path.exists():
         return None
     data = json.loads(path.read_text())
+    sheet_map = json.loads((LABELS / "sample.json").read_text())["sheets"]
+    data["labels"] = {sheet_map.get(k, k): v for k, v in data["labels"].items()}
     rows = []
     for key, lab in sorted(data["labels"].items()):
         fname, tid = key.split("::")
@@ -256,6 +259,16 @@ def labels_section(graded: dict[str, Graded]) -> dict[str, Any] | None:
     agree("step_vs_goal_and_path", [g.step for _, g, _ in rows], overall)
     if jr:
         agree("final_answer_vs_goal_and_path", [j["pass"] for _, j in jr], [lab["goal_met"] and lab["path_ok"] for lab, _ in jr])
+    if jr and len(jr) == len(rows):
+        # paired bootstrap over sheets: agreement of step with goal-and-path minus agreement of the judge with it
+        s_ok = np.array([g.step == o for (_, g, _), o in zip(rows, overall, strict=True)], dtype=float)
+        j_ok = np.array([j["pass"] == o for (_, _, j), o in zip(rows, overall, strict=True)], dtype=float)
+        rng = np.random.default_rng(0)
+        idx = rng.integers(0, len(rows), size=(10000, len(rows)))
+        diffs = (s_ok[idx] - j_ok[idx]).mean(axis=1) * 100
+        out["step_minus_judge_agreement_pts"] = {
+            "mean": round(float((s_ok - j_ok).mean() * 100), 1),
+            "lo": round(float(np.percentile(diffs, 2.5)), 1), "hi": round(float(np.percentile(diffs, 97.5)), 1)}
     out["label_counts"] = {"goal_met": sum(goal), "path_ok": sum(lab["path_ok"] for lab, _, _ in rows),
                            "both": sum(overall)}
     out["disagreements_step"] = [
@@ -299,11 +312,17 @@ def gate_section(haiku: list[Graded], tasks: dict[str, Task], cand: dict[str, Gr
     for p in sorted((GATE / "reports").glob("*.json")):
         reports[p.stem] = json.loads(p.read_text())
     out["reports"] = reports
+    found = GATE / "stale_before_fix.json"
+    if found.exists():
+        out["stale_before_fix"] = json.loads(found.read_text())
     bs = GATE / "baseline_scores.json"
     if bs.exists():
         b = json.loads(bs.read_text())
         out["baseline_scores"] = {"accuracy": b["accuracy"], "accuracy_per_run": b["accuracy_per_run"], "tasks": b["tasks"]}
     return out
+
+
+DECLINE = re.compile(r"^(I can['\u2019]?t|I cannot|I can not|I['\u2019]m (not able|unable)|I don['\u2019]t have|Sorry)", re.I)
 
 
 def contamination_section(tasks: dict[str, Task]) -> dict[str, Any]:
@@ -331,6 +350,8 @@ def contamination_section(tasks: dict[str, Task]) -> dict[str, Any]:
             "general_wins": int((d < 0).sum()),
             "exact_8_words_guided": sum(v["guided"]["prefix_words"] >= 8 for v in pairs),
             "exact_8_words_general": sum(v["general"]["prefix_words"] >= 8 for v in pairs),
+            "declined_guided": sum(bool(DECLINE.match(v["guided"]["continuation"].strip())) for v in pairs),
+            "declined_general": sum(bool(DECLINE.match(v["general"]["continuation"].strip())) for v in pairs),
             "rouge_ge_0_75_guided": int((g >= 0.75).sum()),
             "rouge_ge_0_75_general": int((n >= 0.75).sum()),
             "top_examples": [
@@ -379,6 +400,9 @@ def spend_section() -> dict[str, Any]:
         if key == "pilot" and "rejected" in rel:
             key = "pilot_rejected"
         by[key] += sum(float(r.get("cost_usd", 0.0)) for r in read_runs(p))
+    disc = RES / "discarded_spend.json"  # paid for, but the records were removed (see the file for why)
+    if disc.exists():
+        by["discarded"] = sum(float(x["usd"]) for x in json.loads(disc.read_text())["items"])
     return {"bedrock_usd_by_part": {k: round(v, 4) for k, v in sorted(by.items())},
             "bedrock_usd_total": round(sum(by.values()), 4), "hf_jobs_usd": 0.0}
 

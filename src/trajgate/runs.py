@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import threading
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
@@ -16,6 +17,7 @@ MODEL_SHORT = {
     "us.amazon.nova-lite-v1:0": "novalite",
 }
 SHORT_MODEL = {v: k for k, v in MODEL_SHORT.items()}
+_APPEND_LOCK = threading.Lock()  # concurrent appends to one gzip file corrupt it
 
 
 def run_name(model: str, prompt: str, run_index: int, tag: str = "") -> str:
@@ -32,9 +34,9 @@ def read_runs(path: Path) -> list[dict[str, Any]]:
 
 def append_runs(path: Path, trajs: Iterable[dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(path, "at") as f:
-        for t in trajs:
-            f.write(json.dumps(t, sort_keys=True, ensure_ascii=False) + "\n")
+    lines = "".join(json.dumps(t, sort_keys=True, ensure_ascii=False) + "\n" for t in trajs)
+    with _APPEND_LOCK, gzip.open(path, "at") as f:
+        f.write(lines)
 
 
 def write_runs(path: Path, trajs: Iterable[dict[str, Any]]) -> None:
