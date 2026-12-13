@@ -59,7 +59,16 @@ def judge_run(client: LLMClient, task: Task, traj: dict[str, Any], gt: Rollout) 
     stopped = bool(traj.get("error") or traj.get("force_quit"))
     resp = client.complete(JUDGE_SYSTEM, judge_prompt(task, traj, gt), max_tokens=1500)
     v = parse_verdict(resp.text, len(task.turns))
-    v.update({"task_id": task.id, "run": traj["run"], "model": traj["model"], "prompt": traj["prompt"],
-              "judge": client.model, "usage": resp.usage.as_dict(), "cost_usd": resp.usage.cost(client.model),
-              "run_stopped": stopped})
+    v.update(
+        {
+            "task_id": task.id,
+            "run": traj["run"],
+            "model": traj["model"],
+            "prompt": traj["prompt"],
+            "judge": client.model,
+            "usage": resp.usage.as_dict(),
+            "cost_usd": resp.usage.cost(client.model),
+            "run_stopped": stopped,
+        }
+    )
     return v

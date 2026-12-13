@@ -55,10 +55,54 @@ _KEYED: dict[str, str] = {"CREDENTIAL": "", "USERNAME": _USER_RE, "KEYED_ID": _P
 _CRED_RE = r"(?i)\b(?:password|passcode|access token|token)\b\s*(?:is|:|=)?\s*['\"]?([A-Za-z0-9_\-!@#$%^&*]*\d[A-Za-z0-9_\-!@#$%^&*]*)"
 
 SURROGATE_NAMES = [
-    "Avery", "Blake", "Corin", "Dana", "Ellis", "Farren", "Gale", "Harper", "Indra", "Jules", "Kendry", "Lorne",
-    "Marlo", "Nevin", "Oriel", "Pell", "Quill", "Rowan", "Sable", "Tamsin", "Ulric", "Vesna", "Wren", "Yara",
-    "Zeke", "Arlo", "Brin", "Cass", "Dorian", "Emrys", "Fenn", "Greer", "Hollis", "Ione", "Jory", "Kit",
-    "Lisle", "Merritt", "Noor", "Odell", "Perrin", "Reeve", "Sorrel", "Teague", "Vale", "Wynn", "Yarrow", "Zarek",
+    "Avery",
+    "Blake",
+    "Corin",
+    "Dana",
+    "Ellis",
+    "Farren",
+    "Gale",
+    "Harper",
+    "Indra",
+    "Jules",
+    "Kendry",
+    "Lorne",
+    "Marlo",
+    "Nevin",
+    "Oriel",
+    "Pell",
+    "Quill",
+    "Rowan",
+    "Sable",
+    "Tamsin",
+    "Ulric",
+    "Vesna",
+    "Wren",
+    "Yara",
+    "Zeke",
+    "Arlo",
+    "Brin",
+    "Cass",
+    "Dorian",
+    "Emrys",
+    "Fenn",
+    "Greer",
+    "Hollis",
+    "Ione",
+    "Jory",
+    "Kit",
+    "Lisle",
+    "Merritt",
+    "Noor",
+    "Odell",
+    "Perrin",
+    "Reeve",
+    "Sorrel",
+    "Teague",
+    "Vale",
+    "Wynn",
+    "Yarrow",
+    "Zarek",
 ]
 
 
@@ -91,13 +135,17 @@ def api_vocabulary() -> set[str]:
 class Detector:
     """Presidio analyzer with a small spaCy model. Built lazily (spaCy load takes ~1 s)."""
 
-    def __init__(self, score_threshold: float = 0.4, allow_list: set[str] | None = None,
-                 credentials: bool = True) -> None:
+    def __init__(
+        self, score_threshold: float = 0.4, allow_list: set[str] | None = None, credentials: bool = True
+    ) -> None:
         from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer
         from presidio_analyzer.nlp_engine import NlpEngineProvider
 
         provider = NlpEngineProvider(
-            nlp_configuration={"nlp_engine_name": "spacy", "models": [{"lang_code": "en", "model_name": "en_core_web_sm"}]}
+            nlp_configuration={
+                "nlp_engine_name": "spacy",
+                "models": [{"lang_code": "en", "model_name": "en_core_web_sm"}],
+            }
         )
         self.engine = AnalyzerEngine(nlp_engine=provider.create_engine(), supported_languages=["en"])
         self.keyed = dict(_KEYED, CREDENTIAL=_CRED_RE) if credentials else {}

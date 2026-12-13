@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden tool-use set, step-level grading and an offline regression gate</title>
+<meta name="description" content="500 multi-turn tool-use tasks from BFCL with executable ground truth: a baseline with repeated runs, a grader that checks the path and the environment state, and a CI gate that replays recorded model responses.">
+<script>
+  (function () {
+    var t = null;
+    var u = /[?&]theme=(light|dark)/.exec(location.search);
+    try { t = u ? u[1] : localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#viewer">Skip to the trajectory viewer</a>
+<header class="site"><div class="bar">
+  <a class="brand" href="#top"><span class="mark">RK</span><span class="name">Ritwika Kancharla</span></a>
+  <nav aria-label="Project">
+    <a href="https://github.com/ritwikareddykancharla/agent-golden-set-trajectory-gate">GitHub</a>
+    <a href="https://github.com/ritwikareddykancharla/agent-golden-set-trajectory-gate/blob/main/README.md">README</a>
+    <a href="#architecture">Architecture</a>
+  </nav>
+  <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</div></header>
+
+<main><article class="demo"><div class="wrap">
+  <header class="post-head">
+    <p class="tag">Agent evaluation</p>
+    <p class="eyebrow">BFCL multi-turn, executable environments, recorded runs on Bedrock</p>
+    <h1 class="post-title">A golden tool-use set, a grader that checks the path, and a regression gate that runs without a model</h1>
+    <p class="meta" id="meta"></p>
+  </header>
+
+  <div class="post-grid">
+    <aside class="side" aria-label="Contents"><div class="side-in">
+      <p class="side-k">Contents</p>
+      <ol class="side-list">
+        <li><a href="#viewer"><span class="sn">01</span><span>One run against the expected path</span></a></li>
+        <li><a href="#why"><span class="sn">02</span><span>Why this problem</span></a></li>
+        <li><a href="#golden"><span class="sn">03</span><span>The golden set</span></a></li>
+        <li><a href="#baseline"><span class="sn">04</span><span>Baseline, three runs each</span></a></li>
+        <li><a href="#graders"><span class="sn">05</span><span>Three graders, same runs</span></a></li>
+        <li><a href="#gate"><span class="sn">06</span><span>The regression gate</span></a></li>
+        <li><a href="#cost"><span class="sn">07</span><span>Cost and latency</span></a></li>
+        <li><a href="#architecture"><span class="sn">08</span><span>Architecture</span></a></li>
+        <li><a href="#method"><span class="sn">09</span><span>Method and limits</span></a></li>
+      </ol>
+      <a class="side-top" href="#top">Back to top</a>
+    </div></aside>
+
+    <div class="post-body">
+      <div class="tldr"><p class="tk">Abstract</p><div id="abstract"><p>Loading results&hellip;</p></div></div>
+
+      <h2 id="viewer"><span class="num">01</span>One run against the expected path</h2>
+      <p>Each task is a multi-turn conversation with executable tools (a file system, a trading account,
+      a vehicle, a ticketing system and others). The left lane is the ground-truth path for each turn, with
+      the output each call returns; the right lane is what a recorded run called, re-executed against a
+      fresh environment. Rows are aligned by call. The shaded row is the first place the run leaves the
+      expected path, and the box under the turn whose environment ended up wrong lists the differing state.
+      The chips at the top show how each grader scored the same run.</p>
+
+      <div class="viewer" id="viewer-root">
+        <div class="vctl">
+          <span class="lbl" id="set-lbl">Run</span>
+          <div class="seg" role="radiogroup" aria-labelledby="set-lbl" id="runset"></div>
+          <label class="lbl" for="tsel">Task</label>
+          <div class="vpick">
+            <select id="tsel"></select>
+            <button type="button" id="tprev" aria-label="Previous task">Previous</button>
+            <button type="button" id="tnext" aria-label="Next task">Next</button>
+          </div>
+        </div>
+        <div class="vcard" id="vcard" aria-live="polite"></div>
+        <div class="vlegend" aria-hidden="true">
+          <span><i class="mut"></i>changes state</span>
+          <span><i class="rd"></i>reads only</span>
+          <span><i class="sw"></i>same call</span>
+          <span><i class="sw rp"></i>different call in that slot</span>
+          <span><i class="bx"></i>call not in the expected path</span>
+          <span><i class="bx d"></i>expected call the run never made</span>
+        </div>
+      </div>
+
+      <h2 id="why"><span class="num">02</span>Why this problem</h2>
+      <p>A tool-using agent can say the right thing and leave the system in the wrong state, or reach the
+      right state by a path that would be unacceptable in production: an extra write, a deletion the user
+      did not ask for, an action taken before the value it needed was known. Practitioners disagree on how
+      much of the path to grade.</p>
+      <div id="quotes"></div>
+
+      <h2 id="golden"><span class="num">03</span>The golden set</h2>
+      <div id="golden-body"></div>
+
+      <h2 id="baseline"><span class="num">04</span>Baseline, three runs each</h2>
+      <div id="baseline-body"></div>
+
+      <h2 id="graders"><span class="num">05</span>Three graders, same runs</h2>
+      <div id="graders-body"></div>
+
+      <h2 id="gate"><span class="num">06</span>The regression gate</h2>
+      <div id="gate-body"></div>
+
+      <h2 id="cost"><span class="num">07</span>Cost and latency</h2>
+      <div id="cost-body"></div>
+
+      <h2 id="architecture"><span class="num">08</span>Architecture</h2>
+      <figure class="fig">
+        <div class="plate paper"><img src="data/architecture.svg" alt="Architecture: pinned BFCL files are sampled and scrubbed into the golden set; the agent loop runs on Bedrock and records every model response with its request hash; graders re-execute the calls against fresh environments; the CI gate replays the recording offline and blocks on a drop of more than two points, or fails as stale when the code builds a different request." loading="lazy"></div>
+        <figcaption><b>Figure 6.</b> Components. The red dashed arrows are the failure paths: a recording that no longer matches the code (stale), and a drop in tool-call accuracy (block).</figcaption>
+      </figure>
+
+      <h2 id="method"><span class="num">09</span>Method and limits</h2>
+      <div id="method-body"></div>
+    </div>
+  </div>
+</div></article></main>
+
+<footer class="foot"><div class="wrap"><p id="foot"></p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

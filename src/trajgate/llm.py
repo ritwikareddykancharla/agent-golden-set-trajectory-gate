@@ -103,8 +103,14 @@ class ReplayMismatch(Exception):
     """The current code built a request that differs from the recorded one."""
 
 
-def request_hash(model: str, system: str, messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None,
-                 max_tokens: int, temperature: float) -> str:
+def request_hash(
+    model: str,
+    system: str,
+    messages: list[dict[str, Any]],
+    tools: list[dict[str, Any]] | None,
+    max_tokens: int,
+    temperature: float,
+) -> str:
     """Hash of everything that determines the model's reply. A change to the prompt, the tool
     definitions, a tool's output or the conversation so far changes the hash."""
     payload = {
@@ -125,8 +131,14 @@ class LLMClient(ABC):
     temperature: float = 0.0
 
     @abstractmethod
-    def converse(self, system: str, messages: list[dict[str, Any]], *, tools: list[dict[str, Any]] | None = None,
-                 max_tokens: int = 2048) -> LLMResponse: ...
+    def converse(
+        self,
+        system: str,
+        messages: list[dict[str, Any]],
+        *,
+        tools: list[dict[str, Any]] | None = None,
+        max_tokens: int = 2048,
+    ) -> LLMResponse: ...
 
     def complete(self, system: str, prompt: str, *, max_tokens: int = 2048) -> LLMResponse:
         return self.converse(system, [{"role": "user", "content": [{"text": prompt}]}], max_tokens=max_tokens)
@@ -183,11 +195,14 @@ class BedrockClient(LLMClient):
             config=Config(retries={"max_attempts": 1}, read_timeout=180, connect_timeout=15),
         )
 
-    def _payload(self, system: str, messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None,
-                 max_tokens: int) -> dict[str, Any]:
+    def _payload(
+        self, system: str, messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None, max_tokens: int
+    ) -> dict[str, Any]:
         sys_blocks: list[dict[str, Any]] = [{"text": system}]
-        msgs = [{"role": m["role"], "content": [clean_block(b) for b in m["content"] if _history_block(b)]}
-                for m in messages]
+        msgs = [
+            {"role": m["role"], "content": [clean_block(b) for b in m["content"] if _history_block(b)]}
+            for m in messages
+        ]
         kwargs: dict[str, Any] = {
             "modelId": self.model,
             "system": sys_blocks,
@@ -211,8 +226,14 @@ class BedrockClient(LLMClient):
                 msgs[-1] = {"role": "user", "content": msgs[-1]["content"] + [{"cachePoint": {"type": "default"}}]}
         return kwargs
 
-    def converse(self, system: str, messages: list[dict[str, Any]], *, tools: list[dict[str, Any]] | None = None,
-                 max_tokens: int = 2048) -> LLMResponse:
+    def converse(
+        self,
+        system: str,
+        messages: list[dict[str, Any]],
+        *,
+        tools: list[dict[str, Any]] | None = None,
+        max_tokens: int = 2048,
+    ) -> LLMResponse:
         from botocore.exceptions import BotoCoreError, ClientError
 
         rhash = request_hash(self.model, system, messages, tools, max_tokens, self.temperature)
@@ -265,8 +286,14 @@ class ReplayClient(LLMClient):
         self.strict = strict
         self.position = 0
 
-    def converse(self, system: str, messages: list[dict[str, Any]], *, tools: list[dict[str, Any]] | None = None,
-                 max_tokens: int = 2048) -> LLMResponse:
+    def converse(
+        self,
+        system: str,
+        messages: list[dict[str, Any]],
+        *,
+        tools: list[dict[str, Any]] | None = None,
+        max_tokens: int = 2048,
+    ) -> LLMResponse:
         rhash = request_hash(self.model, system, messages, tools, max_tokens, self.temperature)
         if self.position >= len(self.recorded):
             raise ReplayMismatch(f"request {self.position} has no recorded response (hash {rhash})")
@@ -276,8 +303,14 @@ class ReplayClient(LLMClient):
                 f"request {self.position}: built {rhash}, recorded {rec['request_hash']}; re-record this task"
             )
         self.position += 1
-        return LLMResponse(copy.deepcopy(rec["content"]), rec["stop_reason"], Usage(**rec["usage"]),
-                           rec["latency_ms"], self.model, rhash)
+        return LLMResponse(
+            copy.deepcopy(rec["content"]),
+            rec["stop_reason"],
+            Usage(**rec["usage"]),
+            rec["latency_ms"],
+            self.model,
+            rhash,
+        )
 
 
 # -------------------------------------------------------------------------- scripted
@@ -297,8 +330,14 @@ class ScriptedClient(LLMClient):
         self.model = model
         self.calls: list[list[dict[str, Any]]] = []
 
-    def converse(self, system: str, messages: list[dict[str, Any]], *, tools: list[dict[str, Any]] | None = None,
-                 max_tokens: int = 2048) -> LLMResponse:
+    def converse(
+        self,
+        system: str,
+        messages: list[dict[str, Any]],
+        *,
+        tools: list[dict[str, Any]] | None = None,
+        max_tokens: int = 2048,
+    ) -> LLMResponse:
         self.calls.append(copy.deepcopy(messages))
         if not self.turns:
             raise RuntimeError("ScriptedClient ran out of turns")

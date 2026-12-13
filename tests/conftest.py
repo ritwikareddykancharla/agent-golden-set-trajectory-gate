@@ -16,8 +16,9 @@ def golden() -> dict[str, Task]:
     return {t.id: t for t in load_tasks(ROOT / "bench" / "dataset" / "golden.jsonl")}
 
 
-def gt_script(task: Task, extra: dict[int, list[tuple[str, dict]]] | None = None,
-              reorder: set[int] | None = None) -> list[ScriptedTurn]:
+def gt_script(
+    task: Task, extra: dict[int, list[tuple[str, dict]]] | None = None, reorder: set[int] | None = None
+) -> list[ScriptedTurn]:
     """Scripted replies that make exactly the ground-truth calls, one model call per turn.
     ``extra`` appends calls to a turn; ``reorder`` reverses a turn's calls."""
     env = Environment(task.initial_config, task.involved_classes, task.long_context)

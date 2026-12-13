@@ -70,7 +70,9 @@ def replay_one(task: Task, recorded: dict[str, Any], prompt_name: str, gt=None) 
     except ReplayMismatch as exc:
         return ReplayResult(task.id, True, str(exc))
     if client.position != len(client.recorded):
-        return ReplayResult(task.id, True, f"replay used {client.position} of {len(client.recorded)} recorded responses")
+        return ReplayResult(
+            task.id, True, f"replay used {client.position} of {len(client.recorded)} recorded responses"
+        )
     g = grade(task, traj, gt)
     return ReplayResult(task.id, False, None, g.step, g.failure, traj)
 
@@ -83,8 +85,9 @@ def replay_file(path: Path, prompt_name: str, tasks: dict[str, Task]) -> list[Re
     return out
 
 
-def check(candidate: Path, prompt_name: str, baseline_path: Path = BASELINE_SCORES,
-          max_drop_pts: float = MAX_DROP_PTS) -> GateReport:
+def check(
+    candidate: Path, prompt_name: str, baseline_path: Path = BASELINE_SCORES, max_drop_pts: float = MAX_DROP_PTS
+) -> GateReport:
     tasks = {t.id: t for t in load_tasks(GOLDEN)}
     base = json.loads(baseline_path.read_text())
     per_task_base: dict[str, float] = base["per_task_pass_rate"]
@@ -94,10 +97,11 @@ def check(candidate: Path, prompt_name: str, baseline_path: Path = BASELINE_SCOR
     missing = sorted(set(per_task_base) - covered)
     base_acc = 100.0 * sum(per_task_base.values()) / len(per_task_base)
     if stale or missing:
-        msg = (f"{len(stale)} recorded tasks do not replay under this code and {len(missing)} golden tasks have "
-               "no recording: re-record with `make gate-record`.")
-        return GateReport("stale", float("nan"), base_acc, float("nan"), max_drop_pts, len(results), stale,
-                          message=msg)
+        msg = (
+            f"{len(stale)} recorded tasks do not replay under this code and {len(missing)} golden tasks have "
+            "no recording: re-record with `make gate-record`."
+        )
+        return GateReport("stale", float("nan"), base_acc, float("nan"), max_drop_pts, len(results), stale, message=msg)
     passed = {r.task_id: r.passed for r in results}
     cand_acc = 100.0 * sum(passed.values()) / len(passed)
     drop = base_acc - cand_acc
@@ -108,10 +112,23 @@ def check(candidate: Path, prompt_name: str, baseline_path: Path = BASELINE_SCOR
     newly_failing = sorted(t for t, p in passed.items() if not p and per_task_base[t] >= 0.999)
     newly_passing = sorted(t for t, p in passed.items() if p and per_task_base[t] <= 0.001)
     decision = "block" if drop > max_drop_pts else "pass"
-    msg = (f"tool-call accuracy {cand_acc:.1f}% vs baseline {base_acc:.1f}% "
-           f"(drop {drop:+.1f} pts, limit {max_drop_pts:.1f}): {decision.upper()}")
-    return GateReport(decision, cand_acc, base_acc, drop, max_drop_pts, len(results), [], newly_failing,
-                      newly_passing, dict(sorted(cats.items())), msg)
+    msg = (
+        f"tool-call accuracy {cand_acc:.1f}% vs baseline {base_acc:.1f}% "
+        f"(drop {drop:+.1f} pts, limit {max_drop_pts:.1f}): {decision.upper()}"
+    )
+    return GateReport(
+        decision,
+        cand_acc,
+        base_acc,
+        drop,
+        max_drop_pts,
+        len(results),
+        [],
+        newly_failing,
+        newly_passing,
+        dict(sorted(cats.items())),
+        msg,
+    )
 
 
 def baseline_scores(run_files: list[Path], prompt_name: str) -> dict[str, Any]:
@@ -144,8 +161,12 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--prompt", default=ACTIVE_PROMPT)
     c.add_argument("--baseline", type=Path, default=BASELINE_SCORES)
     c.add_argument("--max-drop", type=float, default=MAX_DROP_PTS)
-    c.add_argument("--expect", choices=["pass", "block", "stale"], default=None,
-                   help="for demonstrations: exit 0 only if the decision equals this")
+    c.add_argument(
+        "--expect",
+        choices=["pass", "block", "stale"],
+        default=None,
+        help="for demonstrations: exit 0 only if the decision equals this",
+    )
     c.add_argument("--report", type=Path, default=None)
     b = sub.add_parser("baseline")
     b.add_argument("runs", type=Path, nargs="+")
@@ -163,7 +184,9 @@ def main(argv: list[str] | None = None) -> int:
     if rep.failures_by_category:
         print("failures:", rep.failures_by_category)
     if rep.newly_failing:
-        print(f"{len(rep.newly_failing)} tasks that passed on every baseline run now fail, e.g. {rep.newly_failing[:5]}")
+        print(
+            f"{len(rep.newly_failing)} tasks that passed on every baseline run now fail, e.g. {rep.newly_failing[:5]}"
+        )
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(asdict(rep), indent=1) + "\n")

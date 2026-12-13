@@ -1,8 +1,11 @@
 from trajgate.env import Call, Environment, parse_call
 from trajgate.task import Task, tool_specs
 
-CFG = {"GorillaFileSystem": {"root": {"ws": {"type": "directory", "contents": {
-    "a.txt": {"type": "file", "content": "alpha\nbeta"}}}}}}
+CFG = {
+    "GorillaFileSystem": {
+        "root": {"ws": {"type": "directory", "contents": {"a.txt": {"type": "file", "content": "alpha\nbeta"}}}}
+    }
+}
 
 
 def env() -> Environment:
@@ -40,7 +43,7 @@ def test_same_state_detects_difference():
 
 def test_holdout_functions_hidden_until_their_turn(golden):
     t: Task = next(x for x in golden.values() if x.holdout)
-    (turn, names), = list(t.holdout.items())[:1]
+    ((turn, names),) = list(t.holdout.items())[:1]
     before = {s["toolSpec"]["name"] for s in tool_specs(t, int(turn) - 1)}
     after = {s["toolSpec"]["name"] for s in tool_specs(t, int(turn))}
     assert not set(names) & before and set(names) <= after

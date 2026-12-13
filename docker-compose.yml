@@ -1,0 +1,5 @@
+# Unbuilt: Docker is not installed on the machine this was written on.
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]

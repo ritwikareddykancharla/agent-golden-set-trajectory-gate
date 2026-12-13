@@ -7,3 +7,4 @@ data/raw/
 .DS_Store
 bench/results/raw/*.tmp
 bench/contam/original.jsonl
+bench/results/log_*.txt

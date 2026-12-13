@@ -21,8 +21,9 @@ MAX_TOOL_OUTPUT_CHARS = 20_000
 EMPTY_REPLY = "(empty reply)"
 
 
-def run_task(task: Task, client: LLMClient, prompt_name: str, *, max_steps: int = 12,
-             max_tokens: int = 2048, run_index: int = 0) -> dict[str, Any]:
+def run_task(
+    task: Task, client: LLMClient, prompt_name: str, *, max_steps: int = 12, max_tokens: int = 2048, run_index: int = 0
+) -> dict[str, Any]:
     system = PROMPTS[prompt_name]
     env = Environment(task.initial_config, task.involved_classes, task.long_context)
     messages: list[dict[str, Any]] = []
@@ -73,8 +74,14 @@ def run_task(task: Task, client: LLMClient, prompt_name: str, *, max_steps: int 
                 res = env.execute(Call(tu["name"], copy.deepcopy(args)), allowed=allowed)
                 out = res.output[:MAX_TOOL_OUTPUT_CHARS]
                 step_rec["calls"].append(
-                    {"id": tu["toolUseId"], "name": tu["name"], "args": args, "output": out,
-                     "error": res.error, "mutated": res.mutated}
+                    {
+                        "id": tu["toolUseId"],
+                        "name": tu["name"],
+                        "args": args,
+                        "output": out,
+                        "error": res.error,
+                        "mutated": res.mutated,
+                    }
                 )
                 results.append({"toolResult": {"toolUseId": tu["toolUseId"], "content": [{"text": out}]}})
             messages.append({"role": "user", "content": results})
@@ -102,9 +109,15 @@ def run_task(task: Task, client: LLMClient, prompt_name: str, *, max_steps: int 
 def recorded_responses(traj: dict[str, Any]) -> list[dict[str, Any]]:
     """The model responses of a trajectory, in request order (the cassette)."""
     return [
-        {"request_hash": s["request_hash"], "content": s["content"], "stop_reason": s["stop_reason"],
-         "usage": s["usage"], "latency_ms": s["latency_ms"]}
-        for turn in traj["turns"] for s in turn["steps"]
+        {
+            "request_hash": s["request_hash"],
+            "content": s["content"],
+            "stop_reason": s["stop_reason"],
+            "usage": s["usage"],
+            "latency_ms": s["latency_ms"],
+        }
+        for turn in traj["turns"]
+        for s in turn["steps"]
     ]
 
 

@@ -25,8 +25,9 @@ def wilson(k: int, n: int) -> tuple[float, float]:
     return (max(0.0, c - h), min(1.0, c + h))
 
 
-def cluster_bootstrap_mean(values: dict[str, float], clusters: dict[str, str], n_boot: int = 4000,
-                           seed: int = 0) -> tuple[float, float, float]:
+def cluster_bootstrap_mean(
+    values: dict[str, float], clusters: dict[str, str], n_boot: int = 4000, seed: int = 0
+) -> tuple[float, float, float]:
     """Mean of per-task values with a 95% percentile interval from resampling clusters.
     ``values``: task id -> value (already averaged over repeats); ``clusters``: task -> cluster."""
     by_c: dict[str, list[float]] = defaultdict(list)
@@ -43,8 +44,9 @@ def cluster_bootstrap_mean(values: dict[str, float], clusters: dict[str, str], n
     return mean, float(lo), float(hi)
 
 
-def paired_diff(a: dict[str, float], b: dict[str, float], clusters: dict[str, str], n_boot: int = 4000,
-                seed: int = 0) -> tuple[float, float, float]:
+def paired_diff(
+    a: dict[str, float], b: dict[str, float], clusters: dict[str, str], n_boot: int = 4000, seed: int = 0
+) -> tuple[float, float, float]:
     """Mean of (b - a) over tasks present in both, with a cluster-bootstrap 95% interval."""
     common = sorted(set(a) & set(b))
     return cluster_bootstrap_mean({t: b[t] - a[t] for t in common}, clusters, n_boot, seed)

@@ -41,7 +41,7 @@ RAW = ROOT / "data" / "raw" / "bfcl"
 GOLDEN = ROOT / "bench" / "dataset" / "golden.jsonl"
 OUT = ROOT / "bench" / "results" / "contamination"
 CONTAM = ROOT / "bench" / "contam"
-PARA_MODEL = "us.anthropic.claude-sonnet-5-5"
+PARA_MODEL = "qwen.qwen3-235b-a22b-2507-v1:0"
 SUBSET_SEED = 31
 SUBSET_PER_VARIANT = 25
 
@@ -67,7 +67,7 @@ def continuation(models: list[str]) -> None:
         path = OUT / f"continuation__{MODEL_SHORT.get(model, model)}.jsonl.gz"
         done = {(r["task_id"], r["mode"]) for r in read_runs(path)}
 
-        def one(item: tuple[str, str, str], client: BedrockClient = client, path: Path = path) -> None:
+        def one(item: tuple[str, str, str], client: BedrockClient = client, path: Path = path, model: str = model) -> None:
             tid, text, mode = item
             prefix, ref = split_half(text)
             if mode == "guided":

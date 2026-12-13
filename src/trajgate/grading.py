@@ -294,9 +294,16 @@ def gt_view(task: Task) -> list[list[dict[str, Any]]]:
     out = []
     for t, row in enumerate(gt.calls):
         deps = order_dependent_pairs(gt.env_before[t], row)
-        out.append([
-            {"call": c.key, "output": _short(c.output, 400), "mutated": c.mutated, "error": c.error,
-             "after": [i for i, j in deps if j == k]}
-            for k, c in enumerate(row)
-        ])
+        out.append(
+            [
+                {
+                    "call": c.key,
+                    "output": _short(c.output, 400),
+                    "mutated": c.mutated,
+                    "error": c.error,
+                    "after": [i for i, j in deps if j == k],
+                }
+                for k, c in enumerate(row)
+            ]
+        )
     return out
